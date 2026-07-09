@@ -1,0 +1,239 @@
+<template>
+    <div class="los-console">
+
+        <!-- TOP NAV BAR -->
+        <div class="los-topbar">
+            <div class="los-topbar__brand">
+                <lightning-icon icon-name="standard:loan" size="small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="los-topbar__title">Loan Processing Console</span>
+            </div>
+            <div class="los-topbar__actions">
+                <lightning-button-icon
+                    icon-name="utility:add"
+                    alternative-text="New Application"
+                    variant="border-filled"
+                    title="New Application"
+                    onclick={handleNewApplication}
+                    class="slds-m-right_x-small">
+                </lightning-button-icon>
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh"
+                    variant="border-filled"
+                    onclick={handleRefresh}>
+                </lightning-button-icon>
+                <span class="los-topbar__user slds-m-left_medium">
+                    <lightning-icon icon-name="utility:user" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                    {currentUserName}
+                </span>
+            </div>
+        </div>
+
+        <!-- SPLIT LAYOUT -->
+        <div class="los-console__body">
+
+            <!-- LEFT PANEL: Application List -->
+            <div class={leftPanelCss}>
+                <c-loan-application-list
+                    selected-application-id={selectedApplicationId}
+                    onappselected={handleApplicationSelected}
+                    onpaneltoggle={handlePanelToggle}>
+                </c-loan-application-list>
+            </div>
+
+            <!-- COLLAPSE TOGGLE -->
+            <div class="los-panel-toggle" onclick={handlePanelToggle} title={toggleTitle}>
+                <lightning-icon
+                    icon-name={toggleIcon}
+                    size="x-small"
+                    alternative-text={toggleTitle}>
+                </lightning-icon>
+            </div>
+
+            <!-- RIGHT PANEL: Processing Workspace -->
+            <div class="los-right-panel">
+                <template if:false={selectedApplicationId}>
+                    <!-- Empty state -->
+                    <div class="los-empty-state">
+                        <div class="los-empty-state__inner">
+                            <lightning-icon icon-name="standard:loan" size="large" class="slds-m-bottom_medium"></lightning-icon>
+                            <h2 class="slds-text-heading_medium slds-m-bottom_small">Select an Application</h2>
+                            <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_large">
+                                Choose an application from the list to begin processing.
+                            </p>
+                            <lightning-button
+                                label="Create New Application"
+                                variant="brand"
+                                icon-name="utility:add"
+                                onclick={handleNewApplication}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={selectedApplicationId}>
+                    <template if:true={isContextLoading}>
+                        <div class="los-loading-overlay">
+                            <lightning-spinner alternative-text="Loading application..." size="medium"></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <template if:true={appContext}>
+                        <!-- Application Header -->
+                        <c-loan-application-header
+                            app-context={appContext}
+                            onstagebadgeclick={handleStageBadgeClick}>
+                        </c-loan-application-header>
+
+                        <!-- Tabbed Content -->
+                        <div class="los-workspace">
+                            <!-- Tab Navigation -->
+                            <div class="los-tabs">
+                                <template for:each={tabs} for:item="tab">
+                                    <button key={tab.id}
+                                        class={tab.css}
+                                        data-tab={tab.id}
+                                        onclick={handleTabChange}
+                                        aria-selected={tab.active}>
+                                        <lightning-icon if:true={tab.hasAlert}
+                                            icon-name="utility:warning"
+                                            size="xx-small"
+                                            variant="warning"
+                                            class="slds-m-right_xx-small">
+                                        </lightning-icon>
+                                        {tab.label}
+                                        <template if:true={tab.badge}>
+                                            <span class="los-tab-badge">{tab.badge}</span>
+                                        </template>
+                                    </button>
+                                </template>
+                            </div>
+
+                            <!-- Tab Content -->
+                            <div class="los-tab-content">
+
+                                <!-- TAB: Stage Action -->
+                                <template if:true={isTabStage}>
+                                    <c-loan-stage-action
+                                        app-context={appContext}
+                                        onactioncomplete={handleActionComplete}
+                                        onrejectapp={handleRejectApp}>
+                                    </c-loan-stage-action>
+                                </template>
+
+                                <!-- TAB: Workflow Timeline -->
+                                <template if:true={isTabWorkflow}>
+                                    <div class="slds-p-around_medium">
+                                        <div class="los-timeline-wrapper">
+                                            <template for:each={appContext.stageProgress} for:item="stage">
+                                                <div key={stage.stageName} class={stage.itemCss}>
+                                                    <div class="los-tl-node-wrap">
+                                                        <div class={stage.nodeCss}>
+                                                            <template if:true={stage.isCompleted}>
+                                                                <lightning-icon icon-name="utility:check" size="x-small" variant="inverse"></lightning-icon>
+                                                            </template>
+                                                            <template if:true={stage.isCurrent}>
+                                                                <div class="los-pulse"></div>
+                                                            </template>
+                                                        </div>
+                                                        <template if:false={stage.isLast}>
+                                                            <div class={stage.lineCss}></div>
+                                                        </template>
+                                                    </div>
+                                                    <div class="los-tl-label">
+                                                        <span class={stage.labelCss}>{stage.stageName}</span>
+                                                        <template if:true={stage.isCurrent}>
+                                                            <span class="los-tl-current-tag">Current</span>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- TAB: Documents -->
+                                <template if:true={isTabDocuments}>
+                                    <c-document-checklist
+                                        application-id={selectedApplicationId}
+                                        onallcomplete={handleDocsComplete}>
+                                    </c-document-checklist>
+                                </template>
+
+                                <!-- TAB: Collateral -->
+                                <template if:true={isTabCollateral}>
+                                    <c-collateral-form
+                                        application-id={selectedApplicationId}
+                                        selected-product={appContext.application.Loan_Product__r}>
+                                    </c-collateral-form>
+                                </template>
+
+                                <!-- TAB: Application Info -->
+                                <template if:true={isTabInfo}>
+                                    <div class="slds-p-around_medium">
+                                        <lightning-record-view-form
+                                            record-id={selectedApplicationId}
+                                            object-api-name="Loan_Application__c">
+                                            <div class="slds-grid slds-wrap slds-gutters">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <lightning-output-field field-name="Name"></lightning-output-field>
+                                                    <lightning-output-field field-name="Application_Stage__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Application_Status__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Loan_Product__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Requested_Amount__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Requested_Tenure_Months__c"></lightning-output-field>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <lightning-output-field field-name="Sanction_Amount__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Interest_Rate__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="EMI_Amount__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Submission_Date__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Sanction_Date__c"></lightning-output-field>
+                                                    <lightning-output-field field-name="Disbursement_Date__c"></lightning-output-field>
+                                                </div>
+                                                <template if:true={showRejection}>
+                                                    <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                                                        <lightning-output-field field-name="Rejection_Reason__c"></lightning-output-field>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </lightning-record-view-form>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </div>
+
+        <!-- TOAST / NOTIFICATION TRAY -->
+        <template if:true={showToast}>
+            <div class={toastCss} role="status">
+                <lightning-icon icon-name={toastIcon} size="small" variant="inverse" class="slds-m-right_small"></lightning-icon>
+                <p class="slds-text-body_regular">{toastMessage}</p>
+                <lightning-button-icon icon-name="utility:close" variant="bare-inverse" size="small"
+                    class="los-toast-close" onclick={dismissToast}></lightning-button-icon>
+            </div>
+        </template>
+
+        <!-- NEW APPLICATION MODAL -->
+        <template if:true={showNewAppModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">New Loan Application</h2>
+                        <lightning-button-icon icon-name="utility:close" class="slds-modal__close"
+                            variant="bare-inverse" onclick={closeNewAppModal}></lightning-button-icon>
+                    </header>
+                    <div class="slds-modal__content">
+                        <c-loan-application-wizard
+                            oncreated={handleApplicationCreated}>
+                        </c-loan-application-wizard>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

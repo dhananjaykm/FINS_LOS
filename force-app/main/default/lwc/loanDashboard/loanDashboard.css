@@ -1,0 +1,54 @@
+.los-dashboard {
+    padding: var(--slds-g-spacing-4, 1rem);
+}
+
+.los-kpi-card {
+    height: 100%;
+    border-radius: 0.5rem;
+    transition: box-shadow 0.2s;
+}
+
+.los-kpi-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.los-kpi-processing {
+    border-top: 4px solid var(--slds-g-color-warning-base-40, #dd8000);
+}
+
+.los-kpi-pending {
+    border-top: 4px solid var(--slds-g-color-brand-base-40, #0176d3);
+}
+
+.los-kpi-disbursed {
+    border-top: 4px solid var(--slds-g-color-success-base-40, #2e844a);
+}
+
+.los-kpi-value {
+    font-weight: 700;
+    font-size: 1.75rem;
+}
+
+.los-queue-item {
+    display: block;
+    padding: 0.75rem;
+    border: 1px solid var(--slds-g-color-neutral-base-80, #e5e5e5);
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.los-queue-item:hover {
+    background: var(--slds-g-color-neutral-base-95, #f8f8f8);
+}
+
+.los-stage-badge-small {
+    font-size: 0.7rem;
+}
+
+.los-category-stat {
+    padding: 0.25rem 0;
+}

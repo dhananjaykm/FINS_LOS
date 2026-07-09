@@ -1,0 +1,130 @@
+<template>
+    <div class="slds-p-around_medium">
+        <div class="slds-text-heading_small slds-m-bottom_medium">
+            <lightning-icon icon-name="utility:chart" size="small" class="slds-m-right_x-small"></lightning-icon>
+            Loan Eligibility Check
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner alternative-text="Running eligibility check..." size="medium"></lightning-spinner>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_large">
+                    Evaluating your eligibility based on income, credit score, and product rules...
+                </p>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <!-- Run Eligibility Button (before check) -->
+            <template if:false={hasResult}>
+                <div class="slds-box slds-theme_shade slds-m-bottom_medium los-run-check-box">
+                    <div class="slds-text-align_center">
+                        <lightning-icon icon-name="standard:einstein" size="large" class="slds-m-bottom_medium"></lightning-icon>
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Ready to Check Eligibility?</h3>
+                        <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_medium">
+                            Our AI-powered eligibility engine will evaluate your profile against
+                            {productName} lending rules in real-time.
+                        </p>
+                        <lightning-button
+                            label="Run Eligibility Check"
+                            variant="brand"
+                            icon-name="utility:chart"
+                            onclick={runEligibilityCheck}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Eligibility Result -->
+            <template if:true={hasResult}>
+                <!-- Result Banner -->
+                <div class={resultBannerCss}>
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <lightning-icon
+                            icon-name={resultIcon}
+                            size="large"
+                            variant="inverse"
+                            class="slds-m-right_medium">
+                        </lightning-icon>
+                        <div>
+                            <h2 class="slds-text-heading_medium" style="color: white;">{resultTitle}</h2>
+                            <p style="color: rgba(255,255,255,0.85);">{resultSubtitle}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eligible Amount -->
+                <template if:true={isEligible}>
+                    <div class="slds-box slds-theme_shade slds-m-top_medium slds-m-bottom_medium">
+                        <div class="slds-grid slds-wrap slds-grid_align-center">
+                            <div class="slds-col slds-text-align_center slds-p-horizontal_large">
+                                <p class="slds-text-body_small slds-text-color_weak">Maximum Eligible Amount</p>
+                                <p class="los-eligible-amount">{eligibleAmountFormatted}</p>
+                            </div>
+                            <div class="slds-col slds-text-align_center slds-p-horizontal_large los-vertical-divider">
+                                <p class="slds-text-body_small slds-text-color_weak">Requested Amount</p>
+                                <p class="slds-text-heading_medium">{requestedAmountFormatted}</p>
+                            </div>
+                            <div class="slds-col slds-text-align_center slds-p-horizontal_large los-vertical-divider">
+                                <p class="slds-text-body_small slds-text-color_weak">Status</p>
+                                <lightning-badge label="Eligible" class="los-eligible-badge"></lightning-badge>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Check Results -->
+                <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_medium">
+                    <!-- Passed Checks -->
+                    <template if:true={hasPassedChecks}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <div class="slds-box los-checks-box los-checks-passed">
+                                <h3 class="slds-text-heading_x-small slds-m-bottom_small">
+                                    <lightning-icon icon-name="utility:check_filled" size="x-small" variant="success" class="slds-m-right_xx-small"></lightning-icon>
+                                    Criteria Met ({passedCount})
+                                </h3>
+                                <ul>
+                                    <template for:each={eligibilityResult.passedChecks} for:item="check">
+                                        <li key={check} class="slds-item slds-text-body_small slds-m-bottom_xx-small">
+                                            <lightning-icon icon-name="utility:check" size="x-small" variant="success" class="slds-m-right_xx-small"></lightning-icon>
+                                            {check}
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Failed Checks -->
+                    <template if:true={hasFailureReasons}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <div class="slds-box los-checks-box los-checks-failed">
+                                <h3 class="slds-text-heading_x-small slds-m-bottom_small">
+                                    <lightning-icon icon-name="utility:error" size="x-small" variant="error" class="slds-m-right_xx-small"></lightning-icon>
+                                    Criteria Not Met ({failureCount})
+                                </h3>
+                                <ul>
+                                    <template for:each={eligibilityResult.failureReasons} for:item="reason">
+                                        <li key={reason} class="slds-item slds-text-body_small slds-m-bottom_xx-small">
+                                            <lightning-icon icon-name="utility:close" size="x-small" variant="error" class="slds-m-right_xx-small"></lightning-icon>
+                                            {reason}
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Re-run option -->
+                <div class="slds-m-top_medium slds-text-align_center">
+                    <lightning-button
+                        label="Re-run Eligibility Check"
+                        icon-name="utility:refresh"
+                        onclick={runEligibilityCheck}>
+                    </lightning-button>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

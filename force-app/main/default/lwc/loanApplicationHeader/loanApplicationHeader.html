@@ -1,0 +1,77 @@
+<template>
+    <div class="los-app-header">
+        <!-- Left: Identity -->
+        <div class="los-app-header__identity">
+            <div class="los-app-header__icon-wrap">
+                <lightning-icon icon-name={categoryIcon} size="medium" alternative-text={category}></lightning-icon>
+            </div>
+            <div>
+                <div class="los-app-header__appnum">{appNumber}</div>
+                <div class="los-app-header__name">{applicantName}</div>
+                <div class="los-app-header__product">{productName}</div>
+            </div>
+        </div>
+
+        <!-- Centre: Key metrics -->
+        <div class="los-app-header__metrics">
+            <div class="los-metric">
+                <span class="los-metric__label">Requested</span>
+                <span class="los-metric__value">{requestedAmountFmt}</span>
+            </div>
+            <div class="los-metric" if:true={sanctionAmount}>
+                <span class="los-metric__label">Sanctioned</span>
+                <span class="los-metric__value los-metric__value--success">{sanctionAmountFmt}</span>
+            </div>
+            <div class="los-metric" if:true={emiAmount}>
+                <span class="los-metric__label">EMI</span>
+                <span class="los-metric__value">{emiFmt}/mo</span>
+            </div>
+            <div class="los-metric" if:true={interestRate}>
+                <span class="los-metric__label">Rate</span>
+                <span class="los-metric__value">{interestRate}%</span>
+            </div>
+            <div class="los-metric">
+                <span class="los-metric__label">Tenure</span>
+                <span class="los-metric__value">{tenureLabel}</span>
+            </div>
+        </div>
+
+        <!-- Right: Stage + Status + Approver -->
+        <div class="los-app-header__right">
+            <!-- Status badge -->
+            <div class="los-header-status-row">
+                <span class={statusCss}>{status}</span>
+                <template if:true={isSecured}>
+                    <span class="los-secured-badge">
+                        <lightning-icon icon-name="utility:lock" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                        Secured
+                    </span>
+                </template>
+            </div>
+
+            <!-- Current stage (clickable → journey tab) -->
+            <div class="los-header-stage" onclick={handleStageClick} title="View full journey">
+                <lightning-icon icon-name="utility:flow" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                <span class="los-stage-name">{currentStage}</span>
+                <lightning-icon icon-name="utility:chevronright" size="xx-small" class="slds-m-left_xx-small los-icon-muted"></lightning-icon>
+            </div>
+
+            <!-- Approval level (if pending) -->
+            <template if:true={showApprover}>
+                <div class="los-header-approver">
+                    <lightning-icon icon-name="utility:shield" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                    <span>{approverLabel}</span>
+                </div>
+            </template>
+
+            <!-- Doc progress bar -->
+            <div class="los-doc-mini" title="Document completion">
+                <lightning-icon icon-name="utility:file" size="xx-small" class="slds-m-right_xx-small los-icon-muted"></lightning-icon>
+                <div class="los-doc-mini__bar">
+                    <div class="los-doc-mini__fill" style={docBarStyle}></div>
+                </div>
+                <span class="los-doc-mini__pct">{docPercent}%</span>
+            </div>
+        </div>
+    </div>
+</template>

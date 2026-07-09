@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Loan sanction/offer letter details including approved terms communicated to the applicant.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Loan Offer</label>
+    <nameField>
+        <label>Offer Number</label>
+        <displayFormat>OFFER-{YYYY}-{00000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Loan Offers</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Loan Offers</relationshipLabel>
+        <relationshipName>Loan_Offers</relationshipName>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Sanctioned_Amount__c</fullName>
+        <label>Sanctioned Amount</label>
+        <precision>18</precision>
+        <required>true</required>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Interest_Rate__c</fullName>
+        <label>Interest Rate (%)</label>
+        <precision>5</precision>
+        <required>true</required>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Tenure_Months__c</fullName>
+        <label>Tenure (Months)</label>
+        <precision>4</precision>
+        <required>true</required>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>EMI_Amount__c</fullName>
+        <label>EMI Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Processing_Fee__c</fullName>
+        <label>Processing Fee</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Offer_Date__c</fullName>
+        <label>Offer Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Offer_Expiry_Date__c</fullName>
+        <label>Offer Expiry Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Offer_Status__c</fullName>
+        <label>Offer Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Issued</fullName><default>true</default><label>Issued</label></value>
+                <value><fullName>Accepted</fullName><default>false</default><label>Accepted</label></value>
+                <value><fullName>Rejected by Applicant</fullName><default>false</default><label>Rejected by Applicant</label></value>
+                <value><fullName>Expired</fullName><default>false</default><label>Expired</label></value>
+                <value><fullName>Revised</fullName><default>false</default><label>Revised</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Acceptance_Date__c</fullName>
+        <label>Acceptance Date</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Conditions__c</fullName>
+        <label>Conditions of Sanction</label>
+        <length>5000</length>
+        <type>LongTextArea</type>
+        <visibleLines>6</visibleLines>
+    </fields>
+    <fields>
+        <fullName>E_Sign_Status__c</fullName>
+        <label>E-Sign Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Pending</fullName><default>true</default><label>Pending</label></value>
+                <value><fullName>Sent</fullName><default>false</default><label>Sent</label></value>
+                <value><fullName>Signed</fullName><default>false</default><label>Signed</label></value>
+                <value><fullName>Declined</fullName><default>false</default><label>Declined</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+</CustomObject>

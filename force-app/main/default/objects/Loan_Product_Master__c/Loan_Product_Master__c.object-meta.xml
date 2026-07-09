@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Stores all loan products in the Loan Origination System. Supports Home Loans, Retail, Personal, Auto, Commercial, and Agriculture categories.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Loan Product Master</label>
+    <nameField>
+        <label>Product Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Loan Product Masters</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Product_Code__c</fullName>
+        <description>Unique product code identifier</description>
+        <externalId>true</externalId>
+        <label>Product Code</label>
+        <length>20</length>
+        <required>true</required>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+    <fields>
+        <fullName>Major_Category__c</fullName>
+        <description>Top-level loan category</description>
+        <label>Major Category</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Home Loans</fullName><default>false</default><label>Home Loans</label></value>
+                <value><fullName>Retail Loans</fullName><default>false</default><label>Retail Loans</label></value>
+                <value><fullName>Personal Loans</fullName><default>false</default><label>Personal Loans</label></value>
+                <value><fullName>Auto Loans</fullName><default>false</default><label>Auto Loans</label></value>
+                <value><fullName>Commercial Loans</fullName><default>false</default><label>Commercial Loans</label></value>
+                <value><fullName>Agriculture Loans</fullName><default>false</default><label>Agriculture Loans</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Product_Category__c</fullName>
+        <description>Second-level product category within the major category</description>
+        <label>Product Category</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>false</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Purchase</fullName><default>false</default><label>Purchase</label></value>
+                <value><fullName>Construction</fullName><default>false</default><label>Construction</label></value>
+                <value><fullName>Mortgage</fullName><default>false</default><label>Mortgage</label></value>
+                <value><fullName>Salaried</fullName><default>false</default><label>Salaried</label></value>
+                <value><fullName>Self-Employed</fullName><default>false</default><label>Self-Employed</label></value>
+                <value><fullName>Travel</fullName><default>false</default><label>Travel</label></value>
+                <value><fullName>Medical</fullName><default>false</default><label>Medical</label></value>
+                <value><fullName>New Vehicle</fullName><default>false</default><label>New Vehicle</label></value>
+                <value><fullName>Used Vehicle</fullName><default>false</default><label>Used Vehicle</label></value>
+                <value><fullName>MSME</fullName><default>false</default><label>MSME</label></value>
+                <value><fullName>Working Capital</fullName><default>false</default><label>Working Capital</label></value>
+                <value><fullName>Term Loan</fullName><default>false</default><label>Term Loan</label></value>
+                <value><fullName>Crop Finance</fullName><default>false</default><label>Crop Finance</label></value>
+                <value><fullName>Gold Loan</fullName><default>false</default><label>Gold Loan</label></value>
+                <value><fullName>Education</fullName><default>false</default><label>Education</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Security_Type__c</fullName>
+        <description>Whether the product is secured or unsecured</description>
+        <label>Security Type</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Secured</fullName><default>false</default><label>Secured</label></value>
+                <value><fullName>Unsecured</fullName><default>false</default><label>Unsecured</label></value>
+                <value><fullName>Partially Secured</fullName><default>false</default><label>Partially Secured</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Active__c</fullName>
+        <defaultValue>true</defaultValue>
+        <description>Indicates whether this product is currently available</description>
+        <label>Active</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Min_Amount__c</fullName>
+        <description>Minimum loan amount for this product</description>
+        <label>Min Amount</label>
+        <precision>18</precision>
+        <required>true</required>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Max_Amount__c</fullName>
+        <description>Maximum loan amount for this product</description>
+        <label>Max Amount</label>
+        <precision>18</precision>
+        <required>true</required>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Min_Tenure_Months__c</fullName>
+        <description>Minimum loan tenure in months</description>
+        <label>Min Tenure (Months)</label>
+        <precision>4</precision>
+        <required>true</required>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Max_Tenure_Months__c</fullName>
+        <description>Maximum loan tenure in months</description>
+        <label>Max Tenure (Months)</label>
+        <precision>4</precision>
+        <required>true</required>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Interest_Rate__c</fullName>
+        <description>Base interest rate percentage per annum</description>
+        <label>Interest Rate (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Processing_Fee__c</fullName>
+        <description>Processing fee percentage of loan amount</description>
+        <label>Processing Fee (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Description__c</fullName>
+        <description>Product description shown to applicants</description>
+        <label>Description</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Workflow_Type__c</fullName>
+        <description>Determines the origination workflow to trigger</description>
+        <label>Workflow Type</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>HOME_LOAN</fullName><default>false</default><label>Home Loan</label></value>
+                <value><fullName>PERSONAL_LOAN</fullName><default>false</default><label>Personal Loan</label></value>
+                <value><fullName>GOLD_LOAN</fullName><default>false</default><label>Gold Loan</label></value>
+                <value><fullName>AUTO_LOAN</fullName><default>false</default><label>Auto Loan</label></value>
+                <value><fullName>MSME_LOAN</fullName><default>false</default><label>MSME Loan</label></value>
+                <value><fullName>AGRICULTURE_LOAN</fullName><default>false</default><label>Agriculture Loan</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+</CustomObject>

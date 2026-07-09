@@ -1,0 +1,54 @@
+.los-product-card {
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, transform 0.1s ease;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    position: relative;
+}
+
+.los-product-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.los-product-card_selected {
+    border-color: var(--slds-g-color-brand-base-40, #0176d3);
+    background: var(--slds-g-color-brand-base-95, #f3f8ff);
+}
+
+.los-selected-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--slds-g-color-brand-base-40, #0176d3);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.los-product-stats {
+    border-top: 1px solid var(--slds-g-color-neutral-base-80, #e5e5e5);
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.los-secured {
+    --sds-c-badge-color-background: var(--slds-g-color-warning-base-90, #fff3cd);
+    --sds-c-badge-text-color: var(--slds-g-color-warning-base-30, #856404);
+}
+
+.los-unsecured {
+    --sds-c-badge-color-background: var(--slds-g-color-success-base-95, #e9f5ee);
+    --sds-c-badge-text-color: var(--slds-g-color-success-base-30, #1d6033);
+}
+
+.los-category-badge {
+    --sds-c-badge-color-background: var(--slds-g-color-neutral-base-90, #f3f3f3);
+}
+
+.los-selected-summary {
+    border-left: 4px solid var(--slds-g-color-brand-base-40, #0176d3);
+}

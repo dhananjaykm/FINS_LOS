@@ -1,0 +1,140 @@
+<template>
+    <div class="slds-p-around_medium">
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+            <div>
+                <div class="slds-text-heading_small">
+                    <lightning-icon icon-name="utility:file" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    Document Checklist
+                </div>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                    Upload all required documents to proceed with your application.
+                </p>
+            </div>
+            <div class="slds-grid slds-gutters_x-small">
+                <lightning-badge label={submittedLabel} class="los-badge-submitted"></lightning-badge>
+                <lightning-badge label={pendingLabel} class="los-badge-pending"></lightning-badge>
+            </div>
+        </div>
+
+        <!-- Overall progress bar -->
+        <div class="slds-m-bottom_medium">
+            <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+                <span class="slds-text-body_small">Completion</span>
+                <span class="slds-text-body_small slds-text-title_bold">{completionPercent}%</span>
+            </div>
+            <div class="slds-progress-bar" role="progressbar"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow={completionPercent}>
+                <span class="slds-progress-bar__value" style={completionBarStyle}></span>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <!-- Document List -->
+            <div class="los-document-list">
+                <template for:each={documents} for:item="doc">
+                    <div key={doc.Id} class={doc.rowCss}>
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <!-- Status Icon -->
+                            <div class="slds-col slds-shrink slds-m-right_small">
+                                <lightning-icon
+                                    icon-name={doc.statusIcon}
+                                    size="small"
+                                    variant={doc.statusVariant}
+                                    alternative-text={doc.Status__c}>
+                                </lightning-icon>
+                            </div>
+
+                            <!-- Document Info -->
+                            <div class="slds-col slds-grow">
+                                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <div>
+                                        <p class="slds-text-body_regular slds-text-title_bold">{doc.Document_Type__c}</p>
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            {doc.statusLabel}
+                                            <template if:true={doc.Is_Mandatory__c}>
+                                                <lightning-badge label="Required" class="los-required-badge slds-m-left_xx-small"></lightning-badge>
+                                            </template>
+                                        </p>
+                                    </div>
+
+                                    <!-- Action Buttons -->
+                                    <div class="slds-grid slds-gutters_x-small">
+                                        <template if:true={doc.canUpload}>
+                                            <lightning-button
+                                                label="Upload"
+                                                size="small"
+                                                data-doc-id={doc.Id}
+                                                onclick={handleUpload}>
+                                            </lightning-button>
+                                        </template>
+                                        <template if:true={doc.isSubmitted}>
+                                            <lightning-button-icon
+                                                icon-name="utility:preview"
+                                                size="small"
+                                                alternative-text="View"
+                                                data-doc-id={doc.Id}
+                                                onclick={handleView}>
+                                            </lightning-button-icon>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <!-- Remarks if any -->
+                                <template if:true={doc.Remarks__c}>
+                                    <p class="slds-text-body_small slds-text-color_error slds-m-top_xx-small">
+                                        {doc.Remarks__c}
+                                    </p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- File Upload Modal -->
+            <template if:true={showUploadModal}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <h2 class="slds-modal__title">Upload Document</h2>
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                class="slds-modal__close"
+                                onclick={closeUploadModal}
+                                variant="bare-inverse">
+                            </lightning-button-icon>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <p class="slds-m-bottom_small">
+                                Uploading: <strong>{uploadingDocType}</strong>
+                            </p>
+                            <lightning-file-upload
+                                label="Select File"
+                                name="fileUpload"
+                                accept={acceptedFormats}
+                                record-id={applicationId}
+                                onuploadfinished={handleUploadFinished}>
+                            </lightning-file-upload>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button label="Close" onclick={closeUploadModal}></lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </template>
+
+        <!-- Completion message -->
+        <template if:true={allComplete}>
+            <div class="slds-notify slds-notify_toast slds-theme_success slds-m-top_medium" role="status">
+                <lightning-icon icon-name="utility:check" size="small" class="slds-m-right_small" variant="inverse"></lightning-icon>
+                <h2 class="slds-text-body_regular">All required documents submitted. You can proceed to the next step.</h2>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,225 @@
+<template>
+    <div class="slds-p-around_medium">
+        <div class="slds-text-heading_small slds-m-bottom_medium">
+            <lightning-icon icon-name="utility:preview" size="small" class="slds-m-right_x-small"></lightning-icon>
+            Review & Sanction
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading application summary..."></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={application}>
+                <!-- Application Summary Card -->
+                <div class="slds-box slds-m-bottom_medium los-summary-card">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
+                            <h3 class="slds-text-heading_x-small los-section-title">Application Summary</h3>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <div class="los-summary-field">
+                                <p class="los-field-label">Application Number</p>
+                                <p class="los-field-value">{application.Name}</p>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <div class="los-summary-field">
+                                <p class="los-field-label">Loan Product</p>
+                                <p class="los-field-value">{application.Loan_Product__r.Name}</p>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <div class="los-summary-field">
+                                <p class="los-field-label">Applicant</p>
+                                <p class="los-field-value">{application.Primary_Applicant__r.Name}</p>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <div class="los-summary-field">
+                                <p class="los-field-label">Stage</p>
+                                <lightning-badge label={application.Application_Stage__c}></lightning-badge>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sanction Terms Form (for loan officers) -->
+                <template if:true={showSanctionForm}>
+                    <div class="slds-box slds-m-bottom_medium">
+                        <h3 class="slds-text-heading_x-small slds-m-bottom_medium los-section-title">Sanction Terms</h3>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                                <lightning-input
+                                    type="number"
+                                    label="Sanction Amount (₹)"
+                                    name="sanctionAmount"
+                                    value={sanctionData.amount}
+                                    min="0"
+                                    formatter="decimal"
+                                    required
+                                    onchange={handleSanctionChange}
+                                    class="slds-m-bottom_small">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                                <lightning-input
+                                    type="number"
+                                    label="Interest Rate (% p.a.)"
+                                    name="interestRate"
+                                    value={sanctionData.rate}
+                                    min="0"
+                                    max="36"
+                                    step="0.01"
+                                    required
+                                    onchange={handleSanctionChange}
+                                    class="slds-m-bottom_small">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                                <lightning-input
+                                    type="number"
+                                    label="Tenure (Months)"
+                                    name="tenure"
+                                    value={sanctionData.tenure}
+                                    min="1"
+                                    max="480"
+                                    required
+                                    onchange={handleSanctionChange}
+                                    class="slds-m-bottom_small">
+                                </lightning-input>
+                            </div>
+
+                            <template if:true={showEMICalculation}>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-box slds-theme_shade los-emi-preview">
+                                        <div class="slds-grid slds-grid_align-center slds-wrap">
+                                            <div class="slds-col slds-text-align_center slds-p-horizontal_large">
+                                                <p class="slds-text-body_small slds-text-color_weak">Monthly EMI</p>
+                                                <p class="los-emi-value">{calculatedEMI}</p>
+                                            </div>
+                                            <div class="slds-col slds-text-align_center slds-p-horizontal_large">
+                                                <p class="slds-text-body_small slds-text-color_weak">Total Payable</p>
+                                                <p class="slds-text-heading_small">{totalPayable}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-textarea
+                                    label="Conditions of Sanction"
+                                    name="conditions"
+                                    value={sanctionData.conditions}
+                                    placeholder="Enter conditions or special terms..."
+                                    max-length="5000"
+                                    onchange={handleSanctionChange}
+                                    class="slds-m-bottom_small">
+                                </lightning-textarea>
+                            </div>
+
+                            <!-- Approval Decision Info -->
+                            <template if:true={approvalDecision}>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-notify slds-notify_alert slds-alert_info" role="alert">
+                                        <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                        <span>This application requires approval from: <strong>{approvalDecision.approverLabel}</strong></span>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                                <div class="slds-grid slds-gutters_small">
+                                    <lightning-button
+                                        label="Save Sanction Terms"
+                                        variant="brand"
+                                        onclick={handleSaveSanction}
+                                        disabled={isSanctionDisabled}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        label="Submit for Approval"
+                                        variant="success"
+                                        class="slds-m-left_small"
+                                        onclick={handleSubmitApproval}
+                                        disabled={isSanctionDisabled}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        label="Reject Application"
+                                        variant="destructive"
+                                        class="slds-m-left_small"
+                                        onclick={handleReject}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Existing Offer Display -->
+                <template if:true={latestOffer}>
+                    <div class="los-offer-card slds-m-bottom_medium">
+                        <div class="los-offer-header">
+                            <lightning-icon icon-name="utility:ribbon_award" size="medium" variant="inverse" class="slds-m-right_small"></lightning-icon>
+                            <h3 class="slds-text-heading_small" style="color: white;">Loan Offer Issued</h3>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-gutters slds-p-around_medium">
+                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 los-offer-stat">
+                                <p class="slds-text-body_small slds-text-color_weak">Sanctioned Amount</p>
+                                <p class="slds-text-heading_medium">{offerAmountFormatted}</p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 los-offer-stat">
+                                <p class="slds-text-body_small slds-text-color_weak">Interest Rate</p>
+                                <p class="slds-text-heading_medium">{latestOffer.Interest_Rate__c}% p.a.</p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 los-offer-stat">
+                                <p class="slds-text-body_small slds-text-color_weak">Tenure</p>
+                                <p class="slds-text-heading_medium">{latestOffer.Tenure_Months__c} months</p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 los-offer-stat">
+                                <p class="slds-text-body_small slds-text-color_weak">Monthly EMI</p>
+                                <p class="slds-text-heading_medium">{offerEMIFormatted}</p>
+                            </div>
+                        </div>
+                        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                            <lightning-badge label={latestOffer.Offer_Status__c} class="los-offer-status-badge"></lightning-badge>
+                            <span class="slds-text-body_small slds-text-color_weak slds-m-left_small">
+                                Valid until {latestOffer.Offer_Expiry_Date__c}
+                            </span>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </template>
+
+        <!-- Reject Modal -->
+        <template if:true={showRejectModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">Reject Application</h2>
+                        <lightning-button-icon icon-name="utility:close" class="slds-modal__close"
+                            onclick={closeRejectModal} variant="bare-inverse"></lightning-button-icon>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-textarea
+                            label="Rejection Reason"
+                            name="rejectionReason"
+                            value={rejectionReason}
+                            required
+                            onchange={handleReasonChange}>
+                        </lightning-textarea>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={closeRejectModal}></lightning-button>
+                        <lightning-button label="Confirm Rejection" variant="destructive"
+                            class="slds-m-left_small" onclick={confirmReject}
+                            disabled={isRejectDisabled}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,18 @@
+.los-panel-section-title { font-size: .875rem; font-weight: 700; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--slds-g-color-neutral-base-88, #e0dedc); }
+
+.los-ca-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; background: var(--slds-g-color-neutral-base-95, #f3f2f2); border-radius: .5rem; padding: .875rem; }
+.los-ca-stat { display: flex; flex-direction: column; gap: 2px; }
+.los-ca-stat__label { font-size: .7rem; color: var(--slds-g-color-neutral-base-50); text-transform: uppercase; }
+.los-ca-stat__value { font-size: .9rem; font-weight: 700; }
+
+.los-ca-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.los-ca-metric-card { border-radius: .5rem; padding: .875rem; background: var(--slds-g-color-neutral-base-90); display: flex; flex-direction: column; gap: .25rem; }
+.los-ca-metric-card--pass { background: #d1e7dd; }
+.los-ca-metric-card--warn { background: #fff3cd; }
+.los-ca-metric-card--fail { background: #f8d7da; }
+
+.los-metric-title { font-size: .7rem; color: var(--slds-g-color-neutral-base-40); text-transform: uppercase; }
+.los-metric-big   { font-size: 1.25rem; font-weight: 800; }
+.los-ri--pass { font-size: .7rem; font-weight: 700; color: #0a3622; }
+.los-ri--fail { font-size: .7rem; font-weight: 700; color: #58151c; }
+.los-ri--warn { font-size: .7rem; font-weight: 700; color: #664d03; }

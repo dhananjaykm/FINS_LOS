@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Tracks fund disbursement details for approved loans. Supports single and tranche disbursements.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Disbursement</label>
+    <nameField>
+        <label>Disbursement Number</label>
+        <displayFormat>DIS-{YYYY}-{000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Disbursements</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Disbursements</relationshipLabel>
+        <relationshipName>Disbursements</relationshipName>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Disbursement_Amount__c</fullName>
+        <label>Disbursement Amount</label>
+        <precision>18</precision>
+        <required>true</required>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Disbursement_Date__c</fullName>
+        <label>Disbursement Date</label>
+        <required>true</required>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Disbursement_Mode__c</fullName>
+        <label>Disbursement Mode</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>NEFT</fullName><default>false</default><label>NEFT</label></value>
+                <value><fullName>RTGS</fullName><default>false</default><label>RTGS</label></value>
+                <value><fullName>Cheque</fullName><default>false</default><label>Cheque</label></value>
+                <value><fullName>Demand Draft</fullName><default>false</default><label>Demand Draft</label></value>
+                <value><fullName>Cash</fullName><default>false</default><label>Cash</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Beneficiary_Account__c</fullName>
+        <label>Beneficiary Account Number</label>
+        <length>20</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Beneficiary_IFSC__c</fullName>
+        <label>Beneficiary IFSC</label>
+        <length>11</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Tranche_Number__c</fullName>
+        <description>Tranche number for phased disbursements</description>
+        <label>Tranche Number</label>
+        <precision>2</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>UTR_Number__c</fullName>
+        <description>Unique Transaction Reference from bank</description>
+        <label>UTR Number</label>
+        <length>22</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Pending</fullName><default>true</default><label>Pending</label></value>
+                <value><fullName>Initiated</fullName><default>false</default><label>Initiated</label></value>
+                <value><fullName>Completed</fullName><default>false</default><label>Completed</label></value>
+                <value><fullName>Failed</fullName><default>false</default><label>Failed</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Remarks__c</fullName>
+        <label>Remarks</label>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Failure_Reason__c</fullName>
+        <label>Failure Reason</label>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Is_Reversed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Is Reversed</label>
+        <type>Checkbox</type>
+    </fields>
+</CustomObject>

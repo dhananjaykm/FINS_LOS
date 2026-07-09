@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transaction_Dispute</fullName>
+    <active>true</active>
+    <businessProcess>LOS_Case_Process</businessProcess>
+    <description>Transaction dispute raised against a loan repayment.</description>
+    <label>Transaction Dispute</label>
+    <picklistValues>
+        <picklist>Dispute_Reason__c</picklist>
+        <values><fullName>Duplicate Debit</fullName><default>false</default></values>
+        <values><fullName>Amount Mismatch</fullName><default>false</default></values>
+        <values><fullName>Unauthorized</fullName><default>false</default></values>
+        <values><fullName>EMI Not Reflected</fullName><default>false</default></values>
+        <values><fullName>Service Issue</fullName><default>false</default></values>
+    </picklistValues>
+</RecordType>

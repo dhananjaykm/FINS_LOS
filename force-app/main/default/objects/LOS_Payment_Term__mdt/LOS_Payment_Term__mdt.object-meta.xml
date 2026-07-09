@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>LOS Payment Term</label>
+    <pluralLabel>LOS Payment Terms</pluralLabel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Frequency__c</fullName>
+        <label>Frequency</label>
+        <length>40</length>
+        <type>Text</type>
+    </fields>
+    <fields>
+        <fullName>Moratorium_Months__c</fullName>
+        <label>Moratorium Months</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Grace_Period_Days__c</fullName>
+        <label>Grace Period Days</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Late_Fee_Rate__c</fullName>
+        <label>Late Fee Rate</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Prepayment_Penalty_Rate__c</fullName>
+        <label>Prepayment Penalty Rate</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Number</type>
+    </fields>
+</CustomObject>

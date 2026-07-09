@@ -1,0 +1,106 @@
+.los-stage-action {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Header */
+.los-stage-action__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 1.25rem;
+    background: white;
+    border-bottom: 1px solid var(--slds-g-color-neutral-base-85, #e0dedc);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.los-stage-action__header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.los-stage-action__title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.los-stage-action__subtitle {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    margin: 0;
+    max-width: 480px;
+}
+
+.los-stage-action__header-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Processing bar */
+.los-stage-action__processing {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1.25rem;
+    background: var(--slds-g-color-brand-base-95, #ecf5fe);
+    border-bottom: 1px solid var(--slds-g-color-brand-base-80, #c0e0ff);
+    flex-shrink: 0;
+}
+
+/* Stage panels */
+.los-stage-panel {
+    padding: 1.25rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.los-panel-section-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--slds-g-color-neutral-base-20, #3e3e3c);
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--slds-g-color-neutral-base-88, #e0dedc);
+}
+
+/* Generic advance panel */
+.los-stage-panel--generic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 300px;
+}
+
+/* Terminal */
+.los-stage-panel--terminal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 300px;
+}
+
+/* Checklist items (application stage) */
+.los-stage-checklist { display: flex; flex-direction: column; gap: 0.5rem; }
+.los-check-item { display: flex; align-items: center; padding: 0.375rem 0; }
+
+/* Approval info card */
+.los-approval-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: var(--slds-g-color-neutral-base-95, #f3f2f2);
+    border-radius: 0.5rem;
+    padding: 0.875rem;
+    border-left: 3px solid var(--slds-g-color-brand-base-40, #0176d3);
+}

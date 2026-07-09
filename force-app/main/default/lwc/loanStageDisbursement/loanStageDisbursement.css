@@ -1,0 +1,14 @@
+.los-panel-section-title { font-size: .875rem; font-weight: 700; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--slds-g-color-neutral-base-88, #e0dedc); }
+
+.los-disb-sanction-card { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; background: var(--slds-g-color-neutral-base-95, #f3f2f2); border-radius: .5rem; padding: .875rem; }
+.los-disb-sanction-row  { display: flex; flex-direction: column; gap: 2px; }
+.los-disb-label { font-size: .7rem; color: var(--slds-g-color-neutral-base-50); text-transform: uppercase; }
+.los-disb-val   { font-size: .875rem; font-weight: 700; }
+
+.los-disb-tranche-row { display: flex; align-items: center; gap: .875rem; }
+.los-tranche-btns { display: flex; gap: .375rem; }
+.los-tranche-btn { padding: .375rem .875rem; border: 1px solid var(--slds-g-color-neutral-base-75, #c9c7c5); border-radius: 1rem; background: white; cursor: pointer; font-size: .8rem; font-weight: 500; transition: all .15s; }
+.los-tranche-btn--active { background: var(--slds-g-color-brand-base-40, #0176d3); border-color: var(--slds-g-color-brand-base-40, #0176d3); color: white; font-weight: 700; }
+
+.los-disb-checklist { background: var(--slds-g-color-neutral-base-97, #fafafa); border: 1px solid var(--slds-g-color-neutral-base-80, #dddbda); border-radius: .5rem; padding: .875rem; }
+.los-disb-check-item { display: flex; align-items: center; padding: .25rem 0; }

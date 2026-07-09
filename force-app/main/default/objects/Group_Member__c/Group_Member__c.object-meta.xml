@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Member of a microfinance Lending Group with joint-liability share.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Group Member</label>
+    <nameField>
+        <label>Group Member Number</label>
+        <displayFormat>GM-{000000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Group Members</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Lending_Group__c</fullName>
+        <label>Lending Group</label>
+        <referenceTo>Lending_Group__c</referenceTo>
+        <relationshipLabel>Group Members</relationshipLabel>
+        <relationshipName>Group_Members</relationshipName>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Applicant__c</fullName>
+        <label>Applicant</label>
+        <referenceTo>LOS_Applicant__c</referenceTo>
+        <relationshipLabel>Group Memberships</relationshipLabel>
+        <relationshipName>Group_Memberships</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Party_Contact__c</fullName>
+        <label>Party Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Group Memberships</relationshipLabel>
+        <relationshipName>Group_Memberships</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Is_Group_Leader__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Is Group Leader</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Joint_Liability_Share__c</fullName>
+        <label>Joint Liability Share (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Active</fullName><default>true</default><label>Active</label></value>
+                <value><fullName>Exited</fullName><default>false</default><label>Exited</label></value>
+                <value><fullName>Defaulted</fullName><default>false</default><label>Defaulted</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+</CustomObject>

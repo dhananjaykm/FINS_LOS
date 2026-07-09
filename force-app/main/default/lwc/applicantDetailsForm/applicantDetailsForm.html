@@ -1,0 +1,257 @@
+<template>
+    <div class="slds-p-around_medium">
+        <div class="slds-text-heading_small slds-m-bottom_medium">
+            <lightning-icon icon-name="utility:people" size="small" class="slds-m-right_x-small"></lightning-icon>
+            Applicant Details
+        </div>
+
+        <div class="slds-grid slds-wrap slds-gutters">
+            <!-- Personal Information Section -->
+            <div class="slds-col slds-size_1-of-1">
+                <h3 class="slds-text-heading_x-small slds-m-bottom_small los-section-header">
+                    Personal Information
+                </h3>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    label="Full Name"
+                    name="applicantName"
+                    value={formData.applicantName}
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-combobox
+                    label="Applicant Type"
+                    name="applicantType"
+                    value={formData.applicantType}
+                    options={applicantTypeOptions}
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    type="tel"
+                    label="Mobile Number"
+                    name="mobile"
+                    value={formData.mobile}
+                    placeholder="10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    type="email"
+                    label="Email Address"
+                    name="email"
+                    value={formData.email}
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    type="date"
+                    label="Date of Birth"
+                    name="dateOfBirth"
+                    value={formData.dateOfBirth}
+                    required
+                    max={maxDOB}
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    label="PAN Number"
+                    name="pan"
+                    value={formData.pan}
+                    placeholder="ABCDE1234F"
+                    pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+                    maxlength="10"
+                    required
+                    onchange={handlePANChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <!-- KYC fields for business entities -->
+            <template if:true={showBusinessFields}>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        label="GSTIN"
+                        name="gstin"
+                        value={formData.gstin}
+                        placeholder="15-character GSTIN"
+                        maxlength="15"
+                        onchange={handleChange}
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        label="CIN / Registration Number"
+                        name="cin"
+                        value={formData.cin}
+                        maxlength="21"
+                        onchange={handleChange}
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+            </template>
+
+            <!-- Employment Section -->
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <h3 class="slds-text-heading_x-small slds-m-bottom_small los-section-header">
+                    Employment & Income
+                </h3>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-combobox
+                    label="Employment Type"
+                    name="employmentType"
+                    value={formData.employmentType}
+                    options={employmentOptions}
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    label="Employer / Company Name"
+                    name="employerName"
+                    value={formData.employerName}
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    type="number"
+                    label="Monthly Net Income (₹)"
+                    name="monthlyIncome"
+                    value={formData.monthlyIncome}
+                    min="0"
+                    formatter="decimal"
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    type="number"
+                    label="Existing EMI Obligations (₹/month)"
+                    name="existingEMI"
+                    value={formData.existingEMI}
+                    min="0"
+                    formatter="decimal"
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+            </div>
+
+            <!-- Loan Details Section -->
+            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                <h3 class="slds-text-heading_x-small slds-m-bottom_small los-section-header">
+                    Loan Requirements
+                </h3>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    type="number"
+                    label="Requested Loan Amount (₹)"
+                    name="requestedAmount"
+                    value={formData.requestedAmount}
+                    min={minAmount}
+                    max={maxAmount}
+                    formatter="decimal"
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+                <template if:true={selectedProduct}>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        Range: {productMinFormatted} – {productMaxFormatted}
+                    </p>
+                </template>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <lightning-input
+                    type="number"
+                    label="Loan Tenure (Months)"
+                    name="tenureMonths"
+                    value={formData.tenureMonths}
+                    min={minTenure}
+                    max={maxTenure}
+                    required
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+                <template if:true={selectedProduct}>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        Range: {selectedProduct.Min_Tenure_Months__c} – {selectedProduct.Max_Tenure_Months__c} months
+                    </p>
+                </template>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea
+                    label="Loan Purpose"
+                    name="purpose"
+                    value={formData.purpose}
+                    max-length="500"
+                    onchange={handleChange}
+                    class="slds-m-bottom_small">
+                </lightning-textarea>
+            </div>
+
+            <!-- EMI Preview -->
+            <template if:true={showEMIPreview}>
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="slds-box slds-theme_shade los-emi-preview">
+                        <div class="slds-grid slds-wrap slds-grid_align-center">
+                            <div class="slds-col slds-text-align_center slds-p-horizontal_medium">
+                                <p class="slds-text-body_small slds-text-color_weak">Estimated EMI</p>
+                                <p class="slds-text-heading_medium los-emi-amount">{estimatedEMI}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">per month</p>
+                            </div>
+                            <div class="slds-col slds-text-align_center slds-p-horizontal_medium">
+                                <p class="slds-text-body_small slds-text-color_weak">Total Payable</p>
+                                <p class="slds-text-heading_small">{totalPayable}</p>
+                            </div>
+                            <div class="slds-col slds-text-align_center slds-p-horizontal_medium">
+                                <p class="slds-text-body_small slds-text-color_weak">Total Interest</p>
+                                <p class="slds-text-heading_small slds-text-color_error">{totalInterest}</p>
+                            </div>
+                        </div>
+                        <p class="slds-text-body_small slds-text-color_weak slds-text-align_center slds-m-top_x-small">
+                            * Indicative calculation at {interestRateDisplay}% p.a. Actual terms may vary.
+                        </p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

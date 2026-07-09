@@ -1,0 +1,165 @@
+.los-app-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1.25rem;
+    background: white;
+    border-bottom: 1px solid var(--slds-g-color-neutral-base-80, #dddbda);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.los-app-header__identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 180px;
+}
+
+.los-app-header__icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.5rem;
+    background: var(--slds-g-color-brand-base-95, #ecf5fe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.los-app-header__appnum {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+    letter-spacing: 0.02em;
+}
+
+.los-app-header__name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--slds-g-color-neutral-base-10, #181818);
+}
+
+.los-app-header__product {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+}
+
+/* Metrics */
+.los-app-header__metrics {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    flex: 2;
+}
+
+.los-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.los-metric__label {
+    font-size: 0.6875rem;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.los-metric__value {
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.los-metric__value--success { color: var(--slds-g-color-success-base-40, #2e844a); }
+
+/* Right panel */
+.los-app-header__right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.los-header-status-row { display: flex; align-items: center; gap: 0.375rem; }
+
+.los-status-chip {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+}
+.los-status-chip--grey   { background: #e9ecef; color: #495057; }
+.los-status-chip--blue   { background: #cfe2ff; color: #084298; }
+.los-status-chip--yellow { background: #fff3cd; color: #664d03; }
+.los-status-chip--purple { background: #e8daef; color: #5b2c6f; }
+.los-status-chip--green  { background: #d1e7dd; color: #0a3622; }
+.los-status-chip--teal   { background: #d3f4f0; color: #0a4f48; }
+.los-status-chip--red    { background: #f8d7da; color: #58151c; }
+
+.los-secured-badge {
+    display: flex;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    background: #fff3cd;
+    color: #664d03;
+    padding: 1px 7px;
+    border-radius: 10px;
+}
+
+.los-header-stage {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background 0.15s;
+}
+
+.los-header-stage:hover { background: var(--slds-g-color-brand-base-95, #ecf5fe); }
+
+.los-stage-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.los-header-approver {
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-40, #514f4d);
+}
+
+/* Doc mini bar */
+.los-doc-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.los-doc-mini__bar {
+    width: 72px;
+    height: 4px;
+    background: var(--slds-g-color-neutral-base-80, #dddbda);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.los-doc-mini__fill {
+    height: 100%;
+    background: var(--slds-g-color-brand-base-40, #0176d3);
+    border-radius: 2px;
+    transition: width 0.3s;
+}
+
+.los-doc-mini__pct {
+    font-size: 0.65rem;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    min-width: 28px;
+    text-align: right;
+}
+
+.los-icon-muted { --sds-c-icon-color-foreground-default: var(--slds-g-color-neutral-base-50, #706e6b); }

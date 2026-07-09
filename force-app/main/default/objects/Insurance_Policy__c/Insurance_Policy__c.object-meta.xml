@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Insurance policies linked to a loan/asset (credit life, property, motor, health, GAP) with premium financing.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Insurance Policy</label>
+    <nameField>
+        <label>Policy Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Insurance Policies</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Account__c</fullName>
+        <label>Loan Account</label>
+        <referenceTo>Loan_Account__c</referenceTo>
+        <relationshipLabel>Insurance Policies</relationshipLabel>
+        <relationshipName>Insurance_Policies</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Insurance Policies</relationshipLabel>
+        <relationshipName>Insurance_Policies</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Asset__c</fullName>
+        <label>Asset</label>
+        <referenceTo>Asset</referenceTo>
+        <relationshipLabel>Insurance Policies</relationshipLabel>
+        <relationshipName>Insurance_Policies</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Policy_Type__c</fullName>
+        <label>Policy Type</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Credit Life</fullName><default>true</default><label>Credit Life</label></value>
+                <value><fullName>Property</fullName><default>false</default><label>Property</label></value>
+                <value><fullName>Motor</fullName><default>false</default><label>Motor</label></value>
+                <value><fullName>Health</fullName><default>false</default><label>Health</label></value>
+                <value><fullName>GAP</fullName><default>false</default><label>GAP</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Provider__c</fullName>
+        <label>Provider</label>
+        <length>255</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Policy_Number__c</fullName>
+        <label>Policy Number</label>
+        <length>60</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Premium__c</fullName>
+        <label>Premium</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Sum_Assured__c</fullName>
+        <label>Sum Assured</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Term_Months__c</fullName>
+        <label>Term (Months)</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Nominee_Party__c</fullName>
+        <label>Nominee Party</label>
+        <referenceTo>LOS_Applicant__c</referenceTo>
+        <relationshipLabel>Nominated Insurance Policies</relationshipLabel>
+        <relationshipName>Nominated_Insurance_Policies</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Premium_Financed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Premium Financed</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Active</fullName><default>true</default><label>Active</label></value>
+                <value><fullName>Lapsed</fullName><default>false</default><label>Lapsed</label></value>
+                <value><fullName>Expired</fullName><default>false</default><label>Expired</label></value>
+                <value><fullName>Cancelled</fullName><default>false</default><label>Cancelled</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Start_Date__c</fullName>
+        <label>Start Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>End_Date__c</fullName>
+        <label>End Date</label>
+        <type>Date</type>
+    </fields>
+</CustomObject>

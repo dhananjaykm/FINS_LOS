@@ -1,0 +1,105 @@
+<template>
+    <div class="los-list">
+        <!-- Search bar -->
+        <div class="los-list__search">
+            <div class="slds-input-has-icon slds-input-has-icon_left">
+                <lightning-icon icon-name="utility:search" size="x-small"
+                    class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default">
+                </lightning-icon>
+                <input type="search"
+                    class="slds-input los-search-input"
+                    placeholder="Search application, applicant…"
+                    value={searchTerm}
+                    oninput={handleSearchInput}
+                    aria-label="Search applications" />
+            </div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="los-list__filters">
+            <select class="los-select" onchange={handleStatusChange} aria-label="Status filter">
+                <template for:each={statusOptions} for:item="opt">
+                    <option key={opt} value={opt} selected={opt.isSelected}>{opt}</option>
+                </template>
+            </select>
+            <select class="los-select" onchange={handleCategoryChange} aria-label="Category filter">
+                <template for:each={categoryOptions} for:item="opt">
+                    <option key={opt} value={opt}>{opt}</option>
+                </template>
+            </select>
+            <button class={myQueueCss} onclick={handleMineToggle} title="My queue">
+                <lightning-icon icon-name="utility:user" size="x-small"></lightning-icon>
+            </button>
+        </div>
+
+        <!-- Result count -->
+        <div class="los-list__meta">
+            <span class="slds-text-body_small slds-text-color_weak">{resultLabel}</span>
+            <button class="los-refresh-btn" onclick={refresh} title="Refresh list">
+                <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+            </button>
+        </div>
+
+        <!-- List items -->
+        <div class="los-list__items" role="listbox" aria-label="Loan applications">
+            <template if:true={isLoading}>
+                <div class="los-list__spinner">
+                    <lightning-spinner size="small" alternative-text="Loading..."></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={hasItems}>
+                    <template for:each={applications} for:item="app">
+                        <div key={app.id}
+                             role="option"
+                             tabindex="0"
+                             class={app.itemCss}
+                             data-id={app.id}
+                             onclick={handleItemClick}
+                             onkeypress={handleItemKeypress}
+                             aria-selected={app.isSelected}>
+
+                            <!-- Category indicator strip -->
+                            <div class={app.stripCss}></div>
+
+                            <div class="los-list-item__body">
+                                <!-- Row 1: App number + status pill -->
+                                <div class="los-item-row1">
+                                    <span class="los-app-num">{app.applicationNumber}</span>
+                                    <span class={app.statusPillCss}>{app.status}</span>
+                                </div>
+
+                                <!-- Row 2: Applicant name -->
+                                <div class="los-item-applicant">
+                                    <lightning-icon icon-name="utility:user" size="xx-small" class="slds-m-right_xx-small los-icon-muted"></lightning-icon>
+                                    {app.applicantName}
+                                </div>
+
+                                <!-- Row 3: Product + amount -->
+                                <div class="los-item-row3">
+                                    <span class="los-item-product">{app.productName}</span>
+                                    <span class="los-item-amount">{app.amountFormatted}</span>
+                                </div>
+
+                                <!-- Row 4: Stage + date -->
+                                <div class="los-item-row4">
+                                    <span class="los-stage-chip">{app.stage}</span>
+                                    <span class="los-item-date">{app.dateLabel}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={hasItems}>
+                    <div class="los-list__empty">
+                        <lightning-icon icon-name="utility:search" size="medium" class="los-empty-icon"></lightning-icon>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_small">No applications found.</p>
+                        <p class="slds-text-body_small slds-text-color_weak">Try adjusting your filters.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,74 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <h2 class="slds-card__header-title">
+                <lightning-icon icon-name="utility:flow" size="small" class="slds-m-right_x-small"></lightning-icon>
+                Application Journey
+            </h2>
+            <template if:true={currentStage}>
+                <lightning-badge label={currentStage} class="slds-m-left_x-small los-current-badge"></lightning-badge>
+            </template>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading workflow..." size="small"></lightning-spinner>
+            </template>
+
+            <template if:false={isLoading}>
+                <div class="los-workflow-timeline">
+                    <template for:each={stages} for:item="stage">
+                        <div key={stage.stageName} class={stage.containerCss}>
+                            <!-- Timeline node -->
+                            <div class="los-timeline-node">
+                                <div class={stage.nodeCss}>
+                                    <template if:true={stage.isCompleted}>
+                                        <lightning-icon icon-name="utility:check" size="x-small" variant="inverse"></lightning-icon>
+                                    </template>
+                                    <template if:true={stage.isCurrent}>
+                                        <div class="los-pulse-ring"></div>
+                                        <span class="los-stage-number">{stage.stageIndex}</span>
+                                    </template>
+                                    <template if:false={stage.isCurrent}>
+                                        <template if:false={stage.isCompleted}>
+                                            <span class="los-stage-number">{stage.displayIndex}</span>
+                                        </template>
+                                    </template>
+                                </div>
+                                <template if:false={stage.isLast}>
+                                    <div class={stage.connectorCss}></div>
+                                </template>
+                            </div>
+
+                            <!-- Stage label -->
+                            <div class="los-timeline-label">
+                                <p class={stage.labelCss}>{stage.stageName}</p>
+                                <template if:true={stage.isCurrent}>
+                                    <p class="slds-text-body_small slds-text-color_weak">In Progress</p>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Advance Stage Button -->
+                <template if:true={canAdvance}>
+                    <div class="slds-m-top_medium slds-text-align_center">
+                        <lightning-button
+                            label="Advance to Next Stage"
+                            variant="brand"
+                            icon-name="utility:forward"
+                            onclick={handleAdvanceStage}
+                            disabled={isAdvancing}>
+                        </lightning-button>
+                        <template if:true={nextStage}>
+                            <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                Next: {nextStage}
+                            </p>
+                        </template>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

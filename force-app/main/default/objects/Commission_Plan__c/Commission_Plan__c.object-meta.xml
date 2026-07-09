@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Commission plan governing partner/DSA/dealer payouts (method, rate, payout schedule, clawback).</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Commission Plan</label>
+    <nameField>
+        <label>Commission Plan Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Commission Plans</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Scope__c</fullName>
+        <label>Scope</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Channel</fullName><default>true</default><label>Channel</label></value>
+                <value><fullName>Partner</fullName><default>false</default><label>Partner</label></value>
+                <value><fullName>Product</fullName><default>false</default><label>Product</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Method__c</fullName>
+        <label>Method</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Percent of Disbursed</fullName><default>true</default><label>Percent of Disbursed</label></value>
+                <value><fullName>Flat</fullName><default>false</default><label>Flat</label></value>
+                <value><fullName>Slab</fullName><default>false</default><label>Slab</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Rate__c</fullName>
+        <label>Rate (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Flat_Amount__c</fullName>
+        <label>Flat Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Payout_Schedule__c</fullName>
+        <label>Payout Schedule</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Immediate</fullName><default>true</default><label>Immediate</label></value>
+                <value><fullName>Monthly</fullName><default>false</default><label>Monthly</label></value>
+                <value><fullName>Quarterly</fullName><default>false</default><label>Quarterly</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Clawback_Period_Days__c</fullName>
+        <defaultValue>180</defaultValue>
+        <label>Clawback Period (Days)</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Active__c</fullName>
+        <defaultValue>true</defaultValue>
+        <label>Active</label>
+        <type>Checkbox</type>
+    </fields>
+</CustomObject>

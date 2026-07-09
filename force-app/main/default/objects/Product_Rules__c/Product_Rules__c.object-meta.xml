@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Product configuration rules framework. Defines eligibility, LTV, bureau cutoff and other lending rules per product without code changes.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Product Rules</label>
+    <nameField>
+        <label>Rule Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Product Rules</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Product__c</fullName>
+        <label>Loan Product</label>
+        <referenceTo>Loan_Product_Master__c</referenceTo>
+        <relationshipLabel>Product Rules</relationshipLabel>
+        <relationshipName>Product_Rules</relationshipName>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Minimum_Age__c</fullName>
+        <description>Minimum age of primary applicant in years</description>
+        <label>Minimum Age</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Maximum_Age__c</fullName>
+        <description>Maximum age of primary applicant at loan maturity in years</description>
+        <label>Maximum Age</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Minimum_Income__c</fullName>
+        <description>Minimum monthly income required in INR</description>
+        <label>Minimum Income</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Maximum_LTV__c</fullName>
+        <description>Maximum Loan to Value ratio as a percentage</description>
+        <label>Maximum LTV (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Bureau_Score_Cutoff__c</fullName>
+        <description>Minimum credit bureau score required for eligibility</description>
+        <label>Bureau Score Cutoff</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Maximum_FOIR__c</fullName>
+        <description>Maximum Fixed Obligation to Income Ratio allowed as a percentage</description>
+        <label>Maximum FOIR (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Maximum_DTI__c</fullName>
+        <description>Maximum Debt to Income Ratio allowed as a percentage</description>
+        <label>Maximum DTI (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Gold_Purity_Min_Karats__c</fullName>
+        <description>Minimum gold purity in karats required (for Gold Loans)</description>
+        <label>Min Gold Purity (Karats)</label>
+        <precision>4</precision>
+        <scale>1</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Requires_Land_Ownership__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Whether applicant must own agricultural land (for crop loans)</description>
+        <label>Requires Land Ownership</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Required_Documents__c</fullName>
+        <description>Comma-separated list of required document types for this product</description>
+        <label>Required Documents</label>
+        <length>5000</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Workflow_Stages__c</fullName>
+        <description>Comma-separated ordered list of workflow stages for this product</description>
+        <label>Workflow Stages</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Approval_Level_1_Amount__c</fullName>
+        <description>Upper threshold for Level 1 approval (Loan Officer/Branch Manager)</description>
+        <label>Approval Level 1 Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Approval_Level_2_Amount__c</fullName>
+        <description>Upper threshold for Level 2 approval (Credit Manager/Regional Manager)</description>
+        <label>Approval Level 2 Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Active__c</fullName>
+        <defaultValue>true</defaultValue>
+        <label>Active</label>
+        <type>Checkbox</type>
+    </fields>
+</CustomObject>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Dynamic document checklist generated per loan product. Tracks document submission and verification status.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Document Checklist</label>
+    <nameField>
+        <label>Document Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Document Checklists</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Document Checklists</relationshipLabel>
+        <relationshipName>Document_Checklists</relationshipName>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Document_Type__c</fullName>
+        <label>Document Type</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>false</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Aadhaar Card</fullName><default>false</default><label>Aadhaar Card</label></value>
+                <value><fullName>PAN Card</fullName><default>false</default><label>PAN Card</label></value>
+                <value><fullName>Passport</fullName><default>false</default><label>Passport</label></value>
+                <value><fullName>Driving License</fullName><default>false</default><label>Driving License</label></value>
+                <value><fullName>Voter ID</fullName><default>false</default><label>Voter ID</label></value>
+                <value><fullName>Salary Slip</fullName><default>false</default><label>Salary Slip</label></value>
+                <value><fullName>Form 16</fullName><default>false</default><label>Form 16</label></value>
+                <value><fullName>ITR</fullName><default>false</default><label>ITR</label></value>
+                <value><fullName>Bank Statement</fullName><default>false</default><label>Bank Statement</label></value>
+                <value><fullName>Property Documents</fullName><default>false</default><label>Property Documents</label></value>
+                <value><fullName>Sale Agreement</fullName><default>false</default><label>Sale Agreement</label></value>
+                <value><fullName>NOC Builder</fullName><default>false</default><label>NOC Builder</label></value>
+                <value><fullName>Gold Valuation Report</fullName><default>false</default><label>Gold Valuation Report</label></value>
+                <value><fullName>Vehicle RC Book</fullName><default>false</default><label>Vehicle RC Book</label></value>
+                <value><fullName>Vehicle Invoice</fullName><default>false</default><label>Vehicle Invoice</label></value>
+                <value><fullName>GST Returns</fullName><default>false</default><label>GST Returns</label></value>
+                <value><fullName>Udyam Registration</fullName><default>false</default><label>Udyam Registration</label></value>
+                <value><fullName>Financial Statements</fullName><default>false</default><label>Financial Statements</label></value>
+                <value><fullName>Land Records</fullName><default>false</default><label>Land Records</label></value>
+                <value><fullName>Crop Document</fullName><default>false</default><label>Crop Document</label></value>
+                <value><fullName>MOA/AOA</fullName><default>false</default><label>MOA/AOA</label></value>
+                <value><fullName>Partnership Deed</fullName><default>false</default><label>Partnership Deed</label></value>
+                <value><fullName>Other</fullName><default>false</default><label>Other</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Is_Mandatory__c</fullName>
+        <defaultValue>true</defaultValue>
+        <label>Is Mandatory</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Pending</fullName><default>true</default><label>Pending</label></value>
+                <value><fullName>Submitted</fullName><default>false</default><label>Submitted</label></value>
+                <value><fullName>Under Review</fullName><default>false</default><label>Under Review</label></value>
+                <value><fullName>Approved</fullName><default>false</default><label>Approved</label></value>
+                <value><fullName>Rejected</fullName><default>false</default><label>Rejected</label></value>
+                <value><fullName>Waived</fullName><default>false</default><label>Waived</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Submission_Date__c</fullName>
+        <label>Submission Date</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Verified_By__c</fullName>
+        <label>Verified By</label>
+        <referenceTo>User</referenceTo>
+        <relationshipName>Verified_Documents</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Remarks__c</fullName>
+        <label>Remarks</label>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Content_Document_Id__c</fullName>
+        <description>Salesforce Content Document ID of the uploaded file</description>
+        <label>Content Document ID</label>
+        <length>18</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+</CustomObject>

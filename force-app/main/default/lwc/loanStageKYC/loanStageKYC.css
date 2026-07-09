@@ -1,0 +1,65 @@
+.los-kyc-card {
+    background: var(--slds-g-color-neutral-base-95, #f3f2f2);
+    border-radius: 0.5rem;
+    padding: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-left: 3px solid var(--slds-g-color-brand-base-40, #0176d3);
+}
+
+.los-kyc-card__row { display: flex; align-items: center; gap: 0.75rem; }
+.los-kyc-card__label { font-size: 0.75rem; color: var(--slds-g-color-neutral-base-50, #706e6b); width: 140px; flex-shrink: 0; }
+.los-kyc-card__value { font-size: 0.8125rem; font-weight: 600; }
+
+.los-kyc-toggle-row { display: flex; align-items: center; gap: 0.875rem; padding: 0.5rem 0; }
+
+/* Toggle switch */
+.los-toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
+.los-toggle input { opacity: 0; width: 0; height: 0; }
+.los-toggle__slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--slds-g-color-neutral-base-70, #c9c7c5);
+    border-radius: 24px; transition: 0.3s;
+}
+.los-toggle input:checked + .los-toggle__slider { background: var(--slds-g-color-success-base-40, #2e844a); }
+.los-toggle__slider::before {
+    content: ''; position: absolute; width: 18px; height: 18px;
+    left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s;
+}
+.los-toggle input:checked + .los-toggle__slider::before { transform: translateX(20px); }
+
+.los-kyc-status { font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 10px; }
+.los-kyc-status--verified { background: #d1e7dd; color: #0a3622; }
+.los-kyc-status--failed   { background: #f8d7da; color: #58151c; }
+
+/* Score gauge */
+.los-score-gauge { max-width: 400px; }
+.los-score-gauge__bar {
+    position: relative;
+    height: 12px;
+    background: var(--slds-g-color-neutral-base-80, #dddbda);
+    border-radius: 6px;
+    overflow: visible;
+}
+.los-score-gauge__fill {
+    position: absolute; height: 100%; border-radius: 6px; transition: width 0.5s, background 0.5s;
+}
+.los-score-gauge__marker {
+    position: absolute; top: -4px;
+    width: 12px; height: 20px;
+    background: #032d60;
+    border-radius: 3px;
+    transition: left 0.5s;
+}
+.los-score-gauge__labels {
+    display: flex; justify-content: space-between;
+    font-size: 0.65rem; color: var(--slds-g-color-neutral-base-50, #706e6b);
+    margin-top: 4px;
+}
+.los-score-value { font-size: 0.9375rem; font-weight: 700; color: var(--slds-g-color-neutral-base-20, #3e3e3c); }
+
+.los-panel-section-title {
+    font-size: 0.875rem; font-weight: 700; margin: 0 0 1rem;
+    padding-bottom: 0.5rem; border-bottom: 2px solid var(--slds-g-color-neutral-base-88, #e0dedc);
+}

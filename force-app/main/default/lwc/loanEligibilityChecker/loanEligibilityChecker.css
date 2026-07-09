@@ -1,0 +1,44 @@
+.los-run-check-box {
+    border: 2px dashed var(--slds-g-color-brand-base-60, #7ec0ef);
+}
+
+.los-result-banner {
+    border-radius: 0.5rem;
+}
+
+.los-banner-success {
+    background: linear-gradient(135deg, #2e844a, #1d6033);
+}
+
+.los-banner-error {
+    background: linear-gradient(135deg, #ba0517, #8e0b14);
+}
+
+.los-eligible-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--slds-g-color-success-base-30, #1d6033);
+}
+
+.los-eligible-badge {
+    --sds-c-badge-color-background: var(--slds-g-color-success-base-40, #2e844a);
+    --sds-c-badge-text-color: white;
+}
+
+.los-checks-box {
+    height: 100%;
+}
+
+.los-checks-passed {
+    border-left: 4px solid var(--slds-g-color-success-base-40, #2e844a);
+    background: var(--slds-g-color-success-base-95, #f3faf5);
+}
+
+.los-checks-failed {
+    border-left: 4px solid var(--slds-g-color-error-base-40, #ba0517);
+    background: var(--slds-g-color-error-base-95, #fff2f2);
+}
+
+.los-vertical-divider {
+    border-left: 1px solid var(--slds-g-color-neutral-base-80, #e5e5e5);
+}

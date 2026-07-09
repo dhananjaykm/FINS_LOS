@@ -1,0 +1,40 @@
+.los-wizard-container {
+    position: relative;
+    min-height: 500px;
+}
+
+.los-wizard-header {
+    background: linear-gradient(135deg, var(--slds-g-color-brand-base-40, #0176d3) 0%, var(--slds-g-color-brand-base-50, #014486) 100%);
+    color: white;
+    padding: var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-6, 1.5rem);
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.los-wizard-header h1,
+.los-wizard-header p {
+    color: white;
+}
+
+.los-stage-badge {
+    --sds-c-badge-color-background: rgba(255, 255, 255, 0.2);
+    --sds-c-badge-text-color: white;
+}
+
+.los-step-labels {
+    gap: 0;
+}
+
+.los-step-label-col {
+    flex: 1;
+    padding: 0 4px;
+}
+
+.slds-progress__item.slds-is-completed .slds-progress__marker {
+    background: var(--slds-g-color-success-base-40, #2e844a);
+    border-color: var(--slds-g-color-success-base-40, #2e844a);
+}
+
+.slds-progress__item.slds-is-active .slds-progress__marker {
+    border-color: var(--slds-g-color-brand-base-40, #0176d3);
+    box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.2);
+}

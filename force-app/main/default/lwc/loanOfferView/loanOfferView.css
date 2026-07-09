@@ -1,0 +1,58 @@
+.los-summary-card {
+    border-top: 4px solid var(--slds-g-color-brand-base-40, #0176d3);
+}
+
+.los-section-title {
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+    border-bottom: 1px solid var(--slds-g-color-neutral-base-80, #e5e5e5);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.los-summary-field {
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.los-field-label {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-50, #747474);
+    margin-bottom: 0.125rem;
+}
+
+.los-field-value {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.los-offer-card {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.los-offer-header {
+    background: linear-gradient(135deg, #0176d3, #014486);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.los-offer-stat {
+    padding: 0.75rem;
+}
+
+.los-offer-status-badge {
+    --sds-c-badge-color-background: var(--slds-g-color-success-base-40, #2e844a);
+    --sds-c-badge-text-color: white;
+}
+
+.los-emi-preview {
+    border-left: 4px solid var(--slds-g-color-brand-base-40, #0176d3);
+}
+
+.los-emi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+}

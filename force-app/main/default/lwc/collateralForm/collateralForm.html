@@ -1,0 +1,146 @@
+<template>
+    <div class="slds-p-around_medium">
+        <div class="slds-text-heading_small slds-m-bottom_medium">
+            <lightning-icon icon-name="utility:home" size="small" class="slds-m-right_x-small"></lightning-icon>
+            Collateral Details
+        </div>
+
+        <template if:true={savedCollaterals.length}>
+            <div class="slds-m-bottom_medium">
+                <h3 class="slds-text-heading_x-small slds-m-bottom_small">Added Collaterals</h3>
+                <template for:each={savedCollaterals} for:item="col">
+                    <div key={col.Id} class="slds-box slds-m-bottom_small los-collateral-item">
+                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <div>
+                                <p class="slds-text-body_regular slds-text-title_bold">{col.Collateral_Type__c}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">
+                                    Market Value: {col.marketValueFormatted} | LTV: {col.LTV_Percentage__c}%
+                                </p>
+                            </div>
+                            <lightning-icon icon-name="utility:check_filled" size="small" variant="success"></lightning-icon>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Add Collateral Form -->
+        <div class="slds-box slds-m-bottom_medium">
+            <h3 class="slds-text-heading_x-small slds-m-bottom_medium">Add Collateral</h3>
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        label="Collateral Type"
+                        name="collateralType"
+                        value={formData.collateralType}
+                        options={collateralTypeOptions}
+                        required
+                        onchange={handleChange}
+                        class="slds-m-bottom_small">
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        label="Ownership Type"
+                        name="ownershipType"
+                        value={formData.ownershipType}
+                        options={ownershipOptions}
+                        required
+                        onchange={handleChange}
+                        class="slds-m-bottom_small">
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="number"
+                        label="Market Value (₹)"
+                        name="marketValue"
+                        value={formData.marketValue}
+                        min="0"
+                        formatter="decimal"
+                        required
+                        onchange={handleChange}
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        label="Valuation Agency"
+                        name="valuationAgency"
+                        value={formData.valuationAgency}
+                        onchange={handleChange}
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+
+                <!-- Gold specific fields -->
+                <template if:true={isGold}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            type="number"
+                            label="Gold Weight (Grams)"
+                            name="goldWeight"
+                            value={formData.goldWeight}
+                            min="0"
+                            step="0.001"
+                            required
+                            onchange={handleChange}
+                            class="slds-m-bottom_small">
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox
+                            label="Gold Purity (Karats)"
+                            name="goldPurity"
+                            value={formData.goldPurity}
+                            options={goldPurityOptions}
+                            required
+                            onchange={handleChange}
+                            class="slds-m-bottom_small">
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <!-- Vehicle specific -->
+                <template if:true={isVehicle}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            label="Vehicle Registration Number"
+                            name="vehicleReg"
+                            value={formData.vehicleReg}
+                            placeholder="MH01AB1234"
+                            onchange={handleChange}
+                            class="slds-m-bottom_small">
+                        </lightning-input>
+                    </div>
+                </template>
+
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-textarea
+                        label="Address / Description"
+                        name="description"
+                        value={formData.description}
+                        onchange={handleChange}
+                        class="slds-m-bottom_small">
+                    </lightning-textarea>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                    <lightning-button
+                        label="Save Collateral"
+                        variant="brand"
+                        onclick={handleSave}
+                        disabled={isSaveDisabled}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Saving..."></lightning-spinner>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,87 @@
+<template>
+    <div class="los-stage-panel">
+        <h3 class="los-panel-section-title">Credit Assessment</h3>
+
+        <!-- Auto-populated from bureau -->
+        <div class="los-ca-summary slds-m-bottom_medium">
+            <div class="los-ca-stat">
+                <span class="los-ca-stat__label">Bureau Score</span>
+                <span class="los-ca-stat__value">{bureauScore}</span>
+            </div>
+            <div class="los-ca-stat">
+                <span class="los-ca-stat__label">Requested Amount</span>
+                <span class="los-ca-stat__value">{requestedAmountFmt}</span>
+            </div>
+            <div class="los-ca-stat">
+                <span class="los-ca-stat__label">Monthly Income</span>
+                <span class="los-ca-stat__value">{monthlyIncomeFmt}</span>
+            </div>
+            <div class="los-ca-stat">
+                <span class="los-ca-stat__label">Annual Income</span>
+                <span class="los-ca-stat__value">{annualIncomeFmt}</span>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Verified Bureau Score" name="bureauScore"
+                    value={form.bureauScore} min="300" max="900"
+                    onchange={handleChange} required class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Internal Risk Score (0–100)" name="internalScore"
+                    value={form.internalScore} min="0" max="100"
+                    onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="FOIR (%)" name="foir"
+                    value={form.foir} min="0" max="100" step="0.01"
+                    onchange={handleChange} required class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="DTI (%)" name="dti"
+                    value={form.dti} min="0" max="100" step="0.01"
+                    onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Maximum Eligible Amount (₹)" name="eligibleAmount"
+                    value={form.eligibleAmount} onchange={handleChange} required class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-combobox label="Eligibility Status" name="eligibilityStatus"
+                    value={form.eligibilityStatus} options={eligibilityOptions}
+                    onchange={handleChange} required class="slds-m-bottom_small"></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea label="Assessment Notes" name="notes"
+                    value={form.notes} onchange={handleChange}
+                    placeholder="Key ratios, risk flags, eligibility remarks..."
+                    class="slds-m-bottom_medium"></lightning-textarea>
+            </div>
+        </div>
+
+        <!-- Computed metrics card -->
+        <template if:true={showMetrics}>
+            <div class="los-ca-metrics slds-m-bottom_medium">
+                <div class={foirStatus.cardCss}>
+                    <span class="los-metric-title">FOIR</span>
+                    <span class="los-metric-big">{form.foir}%</span>
+                    <span class={foirStatus.badgeCss}>{foirStatus.label}</span>
+                </div>
+                <div class={eligibleStatus.cardCss}>
+                    <span class="los-metric-title">Eligible Amount</span>
+                    <span class="los-metric-big">{eligibleAmtFmt}</span>
+                    <span class={eligibleStatus.badgeCss}>{eligibleStatus.label}</span>
+                </div>
+                <div class="los-ca-metric-card">
+                    <span class="los-metric-title">Max EMI Capacity</span>
+                    <span class="los-metric-big">{maxEMIFmt}</span>
+                    <span class="los-ri--pass">Per Month</span>
+                </div>
+            </div>
+        </template>
+
+        <lightning-button label="Save Assessment" variant="brand"
+            onclick={handleSave} disabled={isProcessing}></lightning-button>
+    </div>
+</template>

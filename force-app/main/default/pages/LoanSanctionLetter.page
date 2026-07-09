@@ -1,0 +1,13 @@
+<apex:page controller="LoanSanctionLetterController" renderAs="pdf" showHeader="false" sidebar="false" applyHtmlTag="true">
+    <head>
+        <style type="text/css">
+            body { font-family: 'Helvetica', Arial, sans-serif; font-size: 12pt; color: #1a1a1a; padding: 40px; }
+            .letter { white-space: pre-wrap; line-height: 1.5; }
+            .brand { color: #0b5394; font-size: 18pt; font-weight: bold; margin-bottom: 24px; }
+        </style>
+    </head>
+    <body>
+        <div class="brand">Loan Origination &amp; Servicing</div>
+        <div class="letter">{!documentBody}</div>
+    </body>
+</apex:page>

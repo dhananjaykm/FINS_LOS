@@ -1,0 +1,37 @@
+.los-doc-row {
+    border: 1px solid var(--slds-g-color-neutral-base-80, #e5e5e5);
+    border-radius: 0.375rem;
+    background: white;
+    transition: background 0.2s;
+}
+
+.los-doc-approved {
+    border-color: var(--slds-g-color-success-base-40, #2e844a);
+    background: var(--slds-g-color-success-base-95, #f3faf5);
+}
+
+.los-doc-rejected {
+    border-color: var(--slds-g-color-error-base-40, #ba0517);
+    background: var(--slds-g-color-error-base-95, #fff2f2);
+}
+
+.los-badge-submitted {
+    --sds-c-badge-color-background: var(--slds-g-color-success-base-90, #d4edda);
+    --sds-c-badge-text-color: var(--slds-g-color-success-base-30, #1d6033);
+}
+
+.los-badge-pending {
+    --sds-c-badge-color-background: var(--slds-g-color-warning-base-90, #fff3cd);
+    --sds-c-badge-text-color: var(--slds-g-color-warning-base-30, #856404);
+}
+
+.los-required-badge {
+    --sds-c-badge-color-background: var(--slds-g-color-error-base-90, #fde8e9);
+    --sds-c-badge-text-color: var(--slds-g-color-error-base-30, #8e0b14);
+    font-size: 0.65rem;
+}
+
+.los-document-list {
+    max-height: 400px;
+    overflow-y: auto;
+}

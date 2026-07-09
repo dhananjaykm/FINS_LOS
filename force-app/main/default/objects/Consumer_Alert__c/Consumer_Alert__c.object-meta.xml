@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Contextual consumer alerts surfaced on Account/Contact/Loan Application/Loan Account record pages and the self-service portal.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Consumer Alert</label>
+    <nameField>
+        <label>Consumer Alert Number</label>
+        <displayFormat>CA-{000000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Consumer Alerts</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Account__c</fullName>
+        <label>Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Consumer Alerts</relationshipLabel>
+        <relationshipName>Consumer_Alerts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Contact__c</fullName>
+        <label>Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Consumer Alerts</relationshipLabel>
+        <relationshipName>Consumer_Alerts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Consumer Alerts</relationshipLabel>
+        <relationshipName>Consumer_Alerts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Loan_Account__c</fullName>
+        <label>Loan Account</label>
+        <referenceTo>Loan_Account__c</referenceTo>
+        <relationshipLabel>Consumer Alerts</relationshipLabel>
+        <relationshipName>Consumer_Alerts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Case__c</fullName>
+        <label>Case</label>
+        <referenceTo>Case</referenceTo>
+        <relationshipLabel>Consumer Alerts</relationshipLabel>
+        <relationshipName>Consumer_Alerts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Applicant__c</fullName>
+        <label>Applicant</label>
+        <referenceTo>LOS_Applicant__c</referenceTo>
+        <relationshipLabel>Consumer Alerts</relationshipLabel>
+        <relationshipName>Consumer_Alerts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Alert_Type__c</fullName>
+        <label>Alert Type</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Transaction Dispute</fullName><default>false</default><label>Transaction Dispute</label></value>
+                <value><fullName>Pending EMI</fullName><default>false</default><label>Pending EMI</label></value>
+                <value><fullName>Overdue/Bad Debt</fullName><default>false</default><label>Overdue/Bad Debt</label></value>
+                <value><fullName>Offer Expiring</fullName><default>false</default><label>Offer Expiring</label></value>
+                <value><fullName>Document Pending</fullName><default>false</default><label>Document Pending</label></value>
+                <value><fullName>Insurance Renewal</fullName><default>false</default><label>Insurance Renewal</label></value>
+                <value><fullName>KYC Update Needed</fullName><default>false</default><label>KYC Update Needed</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Severity__c</fullName>
+        <label>Severity</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Info</fullName><default>true</default><label>Info</label></value>
+                <value><fullName>Warning</fullName><default>false</default><label>Warning</label></value>
+                <value><fullName>Critical</fullName><default>false</default><label>Critical</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Title__c</fullName>
+        <label>Title</label>
+        <length>255</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Message__c</fullName>
+        <label>Message</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Action_Label__c</fullName>
+        <label>Action Label</label>
+        <length>80</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Action_URL__c</fullName>
+        <label>Action URL</label>
+        <type>Url</type>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Active</fullName><default>true</default><label>Active</label></value>
+                <value><fullName>Acknowledged</fullName><default>false</default><label>Acknowledged</label></value>
+                <value><fullName>Dismissed</fullName><default>false</default><label>Dismissed</label></value>
+                <value><fullName>Expired</fullName><default>false</default><label>Expired</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Effective_Date__c</fullName>
+        <label>Effective Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Expiry_Date__c</fullName>
+        <label>Expiry Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Is_Customer_Visible__c</fullName>
+        <defaultValue>true</defaultValue>
+        <label>Is Customer Visible</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Dedupe_Key__c</fullName>
+        <description>Unique per consumer + alert type + loan to prevent duplicate alerts.</description>
+        <externalId>true</externalId>
+        <label>Dedupe Key</label>
+        <length>160</length>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+</CustomObject>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Stores credit assessment results including bureau scores, FOIR, DTI, and eligibility decisions.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Credit Assessment</label>
+    <nameField>
+        <label>Assessment Number</label>
+        <displayFormat>CA-{YYYY}-{00000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Credit Assessments</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Credit Assessments</relationshipLabel>
+        <relationshipName>Credit_Assessments</relationshipName>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Bureau_Score__c</fullName>
+        <description>Credit bureau score (CIBIL/Experian/Equifax/CRIF)</description>
+        <label>Bureau Score</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Bureau_Name__c</fullName>
+        <label>Bureau Name</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>CIBIL</fullName><default>true</default><label>CIBIL</label></value>
+                <value><fullName>Experian</fullName><default>false</default><label>Experian</label></value>
+                <value><fullName>Equifax</fullName><default>false</default><label>Equifax</label></value>
+                <value><fullName>CRIF</fullName><default>false</default><label>CRIF</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Bureau_Pull_Date__c</fullName>
+        <label>Bureau Pull Date</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Internal_Risk_Score__c</fullName>
+        <description>Internal credit risk scoring model output</description>
+        <label>Internal Risk Score</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>FOIR__c</fullName>
+        <description>Fixed Obligation to Income Ratio as a percentage</description>
+        <label>FOIR (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>DTI__c</fullName>
+        <description>Debt to Income Ratio as a percentage</description>
+        <label>DTI (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Eligible_Amount__c</fullName>
+        <description>Maximum eligible loan amount based on assessment</description>
+        <label>Eligible Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Eligibility_Status__c</fullName>
+        <label>Eligibility Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Eligible</fullName><default>false</default><label>Eligible</label></value>
+                <value><fullName>Not Eligible</fullName><default>false</default><label>Not Eligible</label></value>
+                <value><fullName>Conditional</fullName><default>false</default><label>Conditional</label></value>
+                <value><fullName>Pending</fullName><default>true</default><label>Pending</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Assessment_Notes__c</fullName>
+        <label>Assessment Notes</label>
+        <length>5000</length>
+        <type>LongTextArea</type>
+        <visibleLines>6</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Assessed_By__c</fullName>
+        <label>Assessed By</label>
+        <referenceTo>User</referenceTo>
+        <relationshipName>Credit_Assessments</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Assessment_Date__c</fullName>
+        <label>Assessment Date</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Number_of_Active_Loans__c</fullName>
+        <label>Number of Active Loans</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Number_of_Enquiries__c</fullName>
+        <label>Number of Enquiries (Last 6M)</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>DPD_30__c</fullName>
+        <description>Days past due 30+ days count</description>
+        <label>DPD 30+</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>DPD_90__c</fullName>
+        <description>Days past due 90+ days count</description>
+        <label>DPD 90+</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+</CustomObject>

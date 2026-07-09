@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Existing liabilities of an applicant/party used to compute FOIR/DTI.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Party Liability</label>
+    <nameField>
+        <label>Liability Number</label>
+        <displayFormat>PL-{000000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Party Liabilities</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Applicant__c</fullName>
+        <label>Applicant</label>
+        <referenceTo>LOS_Applicant__c</referenceTo>
+        <relationshipLabel>Party Liabilities</relationshipLabel>
+        <relationshipName>Party_Liabilities</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Liability_Type__c</fullName>
+        <label>Liability Type</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Term Loan</fullName><default>true</default><label>Term Loan</label></value>
+                <value><fullName>Credit Card</fullName><default>false</default><label>Credit Card</label></value>
+                <value><fullName>Overdraft</fullName><default>false</default><label>Overdraft</label></value>
+                <value><fullName>BNPL</fullName><default>false</default><label>BNPL</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Lender__c</fullName>
+        <label>Lender</label>
+        <length>255</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Outstanding_Amount__c</fullName>
+        <label>Outstanding Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>EMI_Amount__c</fullName>
+        <label>EMI Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Remaining_Tenure_Months__c</fullName>
+        <label>Remaining Tenure (Months)</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Is_Closed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Is Closed</label>
+        <type>Checkbox</type>
+    </fields>
+</CustomObject>

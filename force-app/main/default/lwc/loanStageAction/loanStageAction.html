@@ -1,0 +1,359 @@
+<template>
+    <div class="los-stage-action">
+
+        <!-- Stage title bar -->
+        <div class="los-stage-action__header">
+            <div class="los-stage-action__header-left">
+                <lightning-icon icon-name={stageIcon} size="small" class="slds-m-right_x-small"></lightning-icon>
+                <div>
+                    <h2 class="los-stage-action__title">{currentStage}</h2>
+                    <p class="los-stage-action__subtitle">{stageDescription}</p>
+                </div>
+            </div>
+            <div class="los-stage-action__header-right">
+                <template if:true={canAdvance}>
+                    <lightning-button
+                        label={advanceLabel}
+                        variant="brand"
+                        size="small"
+                        icon-name="utility:forward"
+                        onclick={handleGenericAdvance}
+                        disabled={isProcessing}>
+                    </lightning-button>
+                </template>
+                <template if:true={canReject}>
+                    <lightning-button
+                        label="Reject"
+                        variant="destructive"
+                        size="small"
+                        class="slds-m-left_x-small"
+                        onclick={openRejectModal}
+                        disabled={isProcessing}>
+                    </lightning-button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Loading overlay -->
+        <template if:true={isProcessing}>
+            <div class="los-stage-action__processing">
+                <lightning-spinner size="small" alternative-text="Processing..."></lightning-spinner>
+                <span class="slds-text-body_small slds-m-left_small">{processingMessage}</span>
+            </div>
+        </template>
+
+        <!-- ── STAGE PANELS ───────────────────────────────────── -->
+
+        <!-- Application (initial) -->
+        <template if:true={isApplication}>
+            <div class="los-stage-panel">
+                <div class="los-stage-checklist">
+                    <h3 class="los-panel-section-title">Pre-flight Checklist</h3>
+                    <template for:each={applicationChecklist} for:item="item">
+                        <div key={item.label} class="los-check-item">
+                            <lightning-icon icon-name={item.icon} size="x-small" variant={item.variant} class="slds-m-right_x-small"></lightning-icon>
+                            <span class="slds-text-body_small">{item.label}</span>
+                        </div>
+                    </template>
+                </div>
+                <div class="slds-m-top_medium">
+                    <lightning-button label="Run Eligibility Check" variant="brand"
+                        icon-name="utility:chart" onclick={handleRunEligibility}></lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <!-- KYC -->
+        <template if:true={isKYC}>
+            <c-loan-stage-k-y-c
+                application-id={applicationId}
+                app-context={appContext}
+                onkcycomplete={forwardActionComplete}>
+            </c-loan-stage-k-y-c>
+        </template>
+
+        <!-- Credit Bureau -->
+        <template if:true={isCreditBureau}>
+            <c-loan-stage-credit-bureau
+                application-id={applicationId}
+                app-context={appContext}
+                onbureaupulled={forwardActionComplete}>
+            </c-loan-stage-credit-bureau>
+        </template>
+
+        <!-- Gold Appraisal -->
+        <template if:true={isGoldAppraisal}>
+            <div class="los-stage-panel">
+                <h3 class="los-panel-section-title">Gold Appraisal Details</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Weight (Grams)" name="weightGrams"
+                            value={goldForm.weightGrams} onchange={handleGoldChange} required class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Purity (Karats)" name="purityKarats"
+                            value={goldForm.purityKarats} options={goldPurityOptions} onchange={handleGoldChange} required class="slds-m-bottom_small"></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Market Value (₹)" name="marketValue"
+                            value={goldForm.marketValue} onchange={handleGoldChange} required class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="LTV (%)" name="ltvPercent"
+                            value={goldForm.ltvPercent} min="0" max="100" onchange={handleGoldChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input label="Appraisal Agency" name="appraisalAgency"
+                            value={goldForm.appraisalAgency} onchange={handleGoldChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                </div>
+                <lightning-button label="Save Gold Appraisal" variant="brand" onclick={handleGoldAppraisal}
+                    disabled={isProcessing}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Property Evaluation -->
+        <template if:true={isPropertyEvaluation}>
+            <div class="los-stage-panel">
+                <h3 class="los-panel-section-title">Property Valuation</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Collateral Type" name="collateralType"
+                            value={propertyForm.collateralType} options={propertyTypeOptions} onchange={handlePropertyChange}
+                            required class="slds-m-bottom_small"></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Market Value (₹)" name="marketValue"
+                            value={propertyForm.marketValue} onchange={handlePropertyChange} required class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Distress Value (₹)" name="distressValue"
+                            value={propertyForm.distressValue} onchange={handlePropertyChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="LTV (%)" name="ltvPercent"
+                            value={propertyForm.ltvPercent} onchange={handlePropertyChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Valuation Agency" name="valuationAgency"
+                            value={propertyForm.valuationAgency} onchange={handlePropertyChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-textarea label="Property Address" name="propertyAddress"
+                            value={propertyForm.propertyAddress} onchange={handlePropertyChange} class="slds-m-bottom_small"></lightning-textarea>
+                    </div>
+                </div>
+                <lightning-button label="Save Property Valuation" variant="brand"
+                    onclick={handlePropertyValuation} disabled={isProcessing}></lightning-button>
+            </div>
+        </template>
+
+        <!-- GST Verification -->
+        <template if:true={isGSTVerification}>
+            <div class="los-stage-panel">
+                <h3 class="los-panel-section-title">GST Verification</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="GSTIN" name="gstin" value={gstForm.gstin}
+                            placeholder="22AAAAA0000A1Z5" maxlength="15" onchange={handleGSTChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Annual Turnover (₹)" name="annualTurnover"
+                            value={gstForm.annualTurnover} onchange={handleGSTChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-combobox label="GST Filing Status" name="filingStatus"
+                            value={gstForm.filingStatus} options={gstFilingOptions} onchange={handleGSTChange} class="slds-m-bottom_small"></lightning-combobox>
+                    </div>
+                </div>
+                <lightning-button label="Confirm GST Verification" variant="brand"
+                    onclick={handleGSTVerification} disabled={isProcessing}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Bank Statement Analysis -->
+        <template if:true={isBankStatement}>
+            <div class="los-stage-panel">
+                <h3 class="los-panel-section-title">Bank Statement Analysis</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Avg Monthly Credit (₹)" name="avgMonthlyCredit"
+                            value={bankForm.avgMonthlyCredit} onchange={handleBankChange} required class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Avg Bank Balance (₹)" name="avgBankBalance"
+                            value={bankForm.avgBankBalance} onchange={handleBankChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Months Analysed" name="monthsAnalysed"
+                            value={bankForm.monthsAnalysed} min="3" max="24" onchange={handleBankChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Cheque Returns" name="chequeReturns"
+                            value={bankForm.chequeReturns} min="0" onchange={handleBankChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                </div>
+                <lightning-button label="Save Bank Analysis" variant="brand"
+                    onclick={handleBankStatement} disabled={isProcessing}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Income Verification -->
+        <template if:true={isIncomeVerification}>
+            <div class="los-stage-panel">
+                <h3 class="los-panel-section-title">Income Verification</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Verified Monthly Income (₹)" name="verifiedMonthlyIncome"
+                            value={incomeForm.verifiedMonthlyIncome} onchange={handleIncomeChange} required class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Employment Type" name="employmentType"
+                            value={incomeForm.employmentType} options={employmentOptions} onchange={handleIncomeChange} class="slds-m-bottom_small"></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input label="Employer Name" name="employerName"
+                            value={incomeForm.employerName} onchange={handleIncomeChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                </div>
+                <lightning-button label="Confirm Income Verification" variant="brand"
+                    onclick={handleIncomeVerification} disabled={isProcessing}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Credit Assessment -->
+        <template if:true={isCreditAssessment}>
+            <c-loan-stage-credit-assessment
+                application-id={applicationId}
+                app-context={appContext}
+                onassessmentsaved={forwardActionComplete}>
+            </c-loan-stage-credit-assessment>
+        </template>
+
+        <!-- Underwriting -->
+        <template if:true={isUnderwriting}>
+            <c-loan-stage-underwriting
+                application-id={applicationId}
+                app-context={appContext}
+                ondecisionsaved={forwardActionComplete}>
+            </c-loan-stage-underwriting>
+        </template>
+
+        <!-- Approval -->
+        <template if:true={isApproval}>
+            <div class="los-stage-panel">
+                <h3 class="los-panel-section-title">Approval Routing</h3>
+                <template if:true={approvalDecision}>
+                    <div class="los-approval-info slds-m-bottom_medium">
+                        <lightning-icon icon-name="utility:shield" size="small" class="slds-m-right_small"></lightning-icon>
+                        <div>
+                            <p class="slds-text-body_regular slds-text-title_bold">Required Approver: {approvalDecision.approverLabel}</p>
+                            <p class="slds-text-body_small slds-text-color_weak">
+                                Evaluated Amount: {evaluatedAmountFmt} · Level {approvalDecision.approverLevel}
+                            </p>
+                        </div>
+                    </div>
+                </template>
+                <lightning-textarea label="Submission Comment" name="approvalComment"
+                    value={approvalComment} onchange={handleApprovalCommentChange}
+                    placeholder="Enter context for the approver..." class="slds-m-bottom_medium"></lightning-textarea>
+                <div class="slds-grid slds-gutters_x-small">
+                    <lightning-button label="Submit for Approval" variant="brand"
+                        icon-name="utility:upload" onclick={handleSubmitApproval} disabled={isProcessing}></lightning-button>
+                    <lightning-button label="Approve Directly" variant="success" class="slds-m-left_small"
+                        onclick={handleDirectApprove} disabled={isProcessing}></lightning-button>
+                    <lightning-button label="Decline" variant="destructive" class="slds-m-left_small"
+                        onclick={openRejectModal} disabled={isProcessing}></lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Sanction -->
+        <template if:true={isSanction}>
+            <c-loan-stage-sanction
+                application-id={applicationId}
+                app-context={appContext}
+                onsanctioncomplete={forwardActionComplete}>
+            </c-loan-stage-sanction>
+        </template>
+
+        <!-- E-Sign -->
+        <template if:true={isESign}>
+            <div class="los-stage-panel">
+                <h3 class="los-panel-section-title">E-Sign Management</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="E-Sign Status" name="esignStatus"
+                            value={esignForm.status} options={esignStatusOptions} onchange={handleESignChange}
+                            required class="slds-m-bottom_small"></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Reference ID" name="referenceId"
+                            value={esignForm.referenceId} onchange={handleESignChange} class="slds-m-bottom_small"></lightning-input>
+                    </div>
+                </div>
+                <lightning-button label="Update E-Sign Status" variant="brand"
+                    onclick={handleESign} disabled={isProcessing}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Disbursement -->
+        <template if:true={isDisbursement}>
+            <c-loan-stage-disbursement
+                application-id={applicationId}
+                app-context={appContext}
+                ondisbursementcomplete={forwardActionComplete}>
+            </c-loan-stage-disbursement>
+        </template>
+
+        <!-- Generic advance-only stages -->
+        <template if:true={isGenericAdvance}>
+            <div class="los-stage-panel los-stage-panel--generic">
+                <lightning-icon icon-name="utility:checklist" size="large" class="slds-m-bottom_medium"></lightning-icon>
+                <h3 class="slds-text-heading_small slds-m-bottom_x-small">{currentStage}</h3>
+                <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_large">{stageDescription}</p>
+                <div class="slds-grid slds-gutters_x-small">
+                    <lightning-button label="Mark Complete & Advance" variant="brand"
+                        icon-name="utility:forward" onclick={handleGenericAdvance}></lightning-button>
+                    <template if:true={canReject}>
+                        <lightning-button label="Reject Application" variant="destructive"
+                            class="slds-m-left_small" onclick={openRejectModal}></lightning-button>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Completed / Rejected states -->
+        <template if:true={isTerminal}>
+            <div class="los-stage-panel los-stage-panel--terminal">
+                <lightning-icon icon-name={terminalIcon} size="large" class="slds-m-bottom_medium" variant={terminalVariant}></lightning-icon>
+                <h3 class="slds-text-heading_small slds-m-bottom_x-small">{terminalTitle}</h3>
+                <p class="slds-text-body_regular slds-text-color_weak">{terminalMessage}</p>
+            </div>
+        </template>
+
+        <!-- Reject Modal -->
+        <template if:true={showRejectModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">Reject Application</h2>
+                        <lightning-button-icon icon-name="utility:close" class="slds-modal__close"
+                            variant="bare-inverse" onclick={closeRejectModal}></lightning-button-icon>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-textarea label="Rejection Reason" value={rejectReason}
+                            required onchange={handleRejectReasonChange}
+                            placeholder="Enter a detailed reason for rejection..."></lightning-textarea>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={closeRejectModal}></lightning-button>
+                        <lightning-button label="Confirm Rejection" variant="destructive"
+                            class="slds-m-left_small" onclick={handleConfirmReject}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

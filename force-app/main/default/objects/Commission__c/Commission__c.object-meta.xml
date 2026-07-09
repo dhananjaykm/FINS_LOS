@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Commission accrued/paid to a payee partner Account for a loan, governed by a Commission Plan, with clawback support.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Commission</label>
+    <nameField>
+        <label>Commission Number</label>
+        <displayFormat>COM-{000000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Commissions</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Commissions</relationshipLabel>
+        <relationshipName>Commissions</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Loan_Account__c</fullName>
+        <label>Loan Account</label>
+        <referenceTo>Loan_Account__c</referenceTo>
+        <relationshipLabel>Commissions</relationshipLabel>
+        <relationshipName>Commissions</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Payee_Account__c</fullName>
+        <label>Payee Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Commissions</relationshipLabel>
+        <relationshipName>Commissions</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Commission_Plan__c</fullName>
+        <label>Commission Plan</label>
+        <referenceTo>Commission_Plan__c</referenceTo>
+        <relationshipLabel>Commissions</relationshipLabel>
+        <relationshipName>Commissions</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Amount__c</fullName>
+        <label>Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Accrued</fullName><default>true</default><label>Accrued</label></value>
+                <value><fullName>Approved</fullName><default>false</default><label>Approved</label></value>
+                <value><fullName>Paid</fullName><default>false</default><label>Paid</label></value>
+                <value><fullName>Clawback</fullName><default>false</default><label>Clawback</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Payout_Date__c</fullName>
+        <label>Payout Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Clawback_Reason__c</fullName>
+        <label>Clawback Reason</label>
+        <length>500</length>
+        <type>LongTextArea</type>
+        <visibleLines>2</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Dedupe_Key__c</fullName>
+        <description>Prevents duplicate accrual for the same loan + payee.</description>
+        <externalId>true</externalId>
+        <label>Dedupe Key</label>
+        <length>120</length>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+</CustomObject>

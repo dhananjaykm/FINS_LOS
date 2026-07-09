@@ -1,0 +1,19 @@
+.los-panel-section-title { font-size: .875rem; font-weight: 700; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--slds-g-color-neutral-base-88, #e0dedc); }
+
+.los-bureau-tabs { display: flex; gap: .375rem; flex-wrap: wrap; }
+.los-bureau-tab  { padding: .375rem .875rem; border: 1px solid var(--slds-g-color-neutral-base-75, #c9c7c5); border-radius: 1rem; background: white; cursor: pointer; font-size: .8rem; font-weight: 500; transition: all .15s; }
+.los-bureau-tab:hover { background: var(--slds-g-color-brand-base-95, #ecf5fe); border-color: var(--slds-g-color-brand-base-40, #0176d3); }
+.los-bureau-tab--active { background: var(--slds-g-color-brand-base-40, #0176d3); border-color: var(--slds-g-color-brand-base-40, #0176d3); color: white; font-weight: 700; }
+
+.los-risk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .625rem; }
+
+.los-risk-card { border-radius: .5rem; padding: .75rem; text-align: center; display: flex; flex-direction: column; gap: .25rem; border: 1px solid transparent; }
+.los-risk-card--pass { background: #d1e7dd; border-color: #a3cfbb; }
+.los-risk-card--fail { background: #f8d7da; border-color: #f1aeb5; }
+.los-risk-card--warn { background: #fff3cd; border-color: #ffe69c; }
+
+.los-risk-label   { font-size: .7rem; color: var(--slds-g-color-neutral-base-40, #706e6b); }
+.los-risk-value   { font-size: 1.25rem; font-weight: 800; }
+.los-ri--pass { font-size: .7rem; font-weight: 700; color: #0a3622; }
+.los-ri--fail { font-size: .7rem; font-weight: 700; color: #58151c; }
+.los-ri--warn { font-size: .7rem; font-weight: 700; color: #664d03; }

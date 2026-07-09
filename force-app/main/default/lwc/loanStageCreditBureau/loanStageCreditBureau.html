@@ -1,0 +1,55 @@
+<template>
+    <div class="los-stage-panel">
+        <h3 class="los-panel-section-title">Credit Bureau Pull</h3>
+
+        <!-- Bureau selector tabs -->
+        <div class="los-bureau-tabs slds-m-bottom_medium">
+            <template for:each={bureauOptions} for:item="b">
+                <button key={b.value} class={b.css} data-bureau={b.value} onclick={handleBureauSelect}>
+                    {b.label}
+                </button>
+            </template>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Bureau Score" name="bureauScore"
+                    value={form.bureauScore} min="300" max="900"
+                    onchange={handleChange} required class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Active Loans" name="activeLoans"
+                    value={form.activeLoans} min="0" onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Enquiries (Last 6M)" name="enquiries6M"
+                    value={form.enquiries6M} min="0" onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="30+ DPD Count" name="dpd30"
+                    value={form.dpd30} min="0" onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="90+ DPD Count" name="dpd90"
+                    value={form.dpd90} min="0" onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+        </div>
+
+        <!-- Risk signal grid -->
+        <template if:true={showRiskGrid}>
+            <div class="los-risk-grid slds-m-top_medium slds-m-bottom_medium">
+                <template for:each={riskSignals} for:item="signal">
+                    <div key={signal.label} class={signal.cardCss}>
+                        <span class="los-risk-label">{signal.label}</span>
+                        <span class="los-risk-value">{signal.value}</span>
+                        <span class={signal.indicatorCss}>{signal.indicator}</span>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <lightning-button label="Record Bureau Report & Advance" variant="brand"
+            icon-name="utility:forward" onclick={handleSave}
+            disabled={isProcessing}></lightning-button>
+    </div>
+</template>

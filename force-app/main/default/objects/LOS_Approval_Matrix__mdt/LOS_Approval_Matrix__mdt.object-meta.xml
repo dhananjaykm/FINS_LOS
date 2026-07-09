@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>LOS Approval Matrix</label>
+    <pluralLabel>LOS Approval Matrices</pluralLabel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Workflow_Type__c</fullName>
+        <label>Workflow Type</label>
+        <length>40</length>
+        <type>Text</type>
+    </fields>
+    <fields>
+        <fullName>Min_Amount__c</fullName>
+        <label>Min Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Max_Amount__c</fullName>
+        <label>Max Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Approval_Level__c</fullName>
+        <label>Approval Level</label>
+        <length>10</length>
+        <type>Text</type>
+    </fields>
+    <fields>
+        <fullName>Queue_Developer_Name__c</fullName>
+        <label>Queue Developer Name</label>
+        <length>80</length>
+        <type>Text</type>
+    </fields>
+</CustomObject>

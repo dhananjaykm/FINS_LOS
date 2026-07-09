@@ -1,0 +1,83 @@
+<template>
+    <div class="los-stage-panel">
+        <h3 class="los-panel-section-title">Sanction Letter Issuance</h3>
+
+        <!-- Underwriting recommendation card -->
+        <template if:true={hasRecommendation}>
+            <div class="los-sanction-rec slds-m-bottom_medium">
+                <div class="los-sanction-rec__header">
+                    <lightning-icon icon-name="utility:approval" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    Underwriter Recommendation
+                </div>
+                <div class="los-sanction-rec__body">
+                    <div class="los-rec-item">
+                        <span class="los-rec-label">Amount</span>
+                        <span class="los-rec-value">{recAmountFmt}</span>
+                        <button class="los-use-btn" onclick={useRecommendedAmount}>Use</button>
+                    </div>
+                    <div class="los-rec-item">
+                        <span class="los-rec-label">Rate</span>
+                        <span class="los-rec-value">{recRate}%</span>
+                        <button class="los-use-btn" onclick={useRecommendedRate}>Use</button>
+                    </div>
+                    <div class="los-rec-item">
+                        <span class="los-rec-label">Tenure</span>
+                        <span class="los-rec-value">{recTenure} months</span>
+                        <button class="los-use-btn" onclick={useRecommendedTenure}>Use</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-input type="number" label="Sanction Amount (₹)" name="amount"
+                    value={form.amount} required onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-input type="number" label="Interest Rate (% p.a.)" name="interestRate"
+                    value={form.interestRate} step="0.01" required onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-input type="number" label="Tenure (Months)" name="tenureMonths"
+                    value={form.tenureMonths} required onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+
+            <!-- Live EMI box -->
+            <template if:true={showEMI}>
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="los-emi-live-box">
+                        <div class="los-emi-live-box__row">
+                            <div class="los-emi-stat">
+                                <span class="los-emi-stat__label">Monthly EMI</span>
+                                <span class="los-emi-stat__value">{computedEMI}</span>
+                            </div>
+                            <div class="los-emi-stat">
+                                <span class="los-emi-stat__label">Total Interest</span>
+                                <span class="los-emi-stat__value">{totalInterest}</span>
+                            </div>
+                            <div class="los-emi-stat">
+                                <span class="los-emi-stat__label">Total Payment</span>
+                                <span class="los-emi-stat__value">{totalPayment}</span>
+                            </div>
+                            <div class="los-emi-stat">
+                                <span class="los-emi-stat__label">Processing Fee (1%)</span>
+                                <span class="los-emi-stat__value">{processingFee}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea label="Sanction Conditions" name="conditions"
+                    value={form.conditions} onchange={handleChange}
+                    placeholder="Insurance, security documents, PDCs required..."
+                    class="slds-m-bottom_medium"></lightning-textarea>
+            </div>
+        </div>
+
+        <lightning-button label="Issue Sanction Letter" variant="brand"
+            icon-name="utility:check" onclick={handleSave} disabled={isProcessing}></lightning-button>
+    </div>
+</template>

@@ -1,0 +1,190 @@
+<template>
+    <div class="slds-card los-wizard-container">
+        <!-- Header -->
+        <div class="slds-card__header slds-grid los-wizard-header">
+            <div class="slds-col">
+                <h1 class="slds-text-heading_medium slds-m-bottom_none">
+                    <lightning-icon icon-name="standard:loan" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    Loan Application
+                </h1>
+                <p class="slds-text-color_weak slds-text-body_small" if:true={applicationId}>
+                    Application: {applicationNumber}
+                </p>
+            </div>
+            <div class="slds-col slds-text-align_right">
+                <lightning-badge label={currentStepLabel} class="los-stage-badge"></lightning-badge>
+            </div>
+        </div>
+
+        <!-- Step Progress Indicator -->
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-progress slds-progress_shade slds-m-bottom_medium">
+                <ol class="slds-progress__list" aria-label="Loan application progress">
+                    <template for:each={steps} for:item="step">
+                        <li key={step.value}
+                            class={step.cssClass}
+                            aria-label={step.label}>
+                            <button class="slds-progress__marker" title={step.label}>
+                                <template if:true={step.isCompleted}>
+                                    <lightning-icon icon-name="utility:check" size="xx-small" variant="inverse"></lightning-icon>
+                                </template>
+                            </button>
+                            <span class="slds-assistive-text">{step.label}</span>
+                        </li>
+                    </template>
+                </ol>
+                <div class="slds-progress-bar slds-progress-bar_x-small" aria-valuemin="0" aria-valuemax="100"
+                     aria-valuenow={progressPercent} role="progressbar">
+                    <span class="slds-progress-bar__value" style={progressBarStyle}></span>
+                </div>
+            </div>
+
+            <!-- Step Labels Row -->
+            <div class="slds-grid slds-wrap slds-m-bottom_medium los-step-labels">
+                <template for:each={steps} for:item="step">
+                    <div key={step.value} class="slds-col slds-text-align_center los-step-label-col">
+                        <span class={step.labelCss}>{step.label}</span>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Error Banner -->
+            <template if:true={hasError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small" variant="inverse"></lightning-icon>
+                    <h2>{errorMessage}</h2>
+                    <div class="slds-notify__close">
+                        <lightning-button-icon icon-name="utility:close" variant="bare-inverse" onclick={clearError}></lightning-button-icon>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Success Banner -->
+            <template if:true={hasSuccess}>
+                <div class="slds-notify slds-notify_alert slds-alert_success slds-m-bottom_small" role="status">
+                    <span class="slds-assistive-text">Success</span>
+                    <lightning-icon icon-name="utility:check" size="x-small" class="slds-m-right_x-small" variant="inverse"></lightning-icon>
+                    <h2>{successMessage}</h2>
+                </div>
+            </template>
+
+            <!-- STEP 1: Product Selection -->
+            <template if:true={isStep1}>
+                <c-loan-product-selector
+                    onproductselected={handleProductSelected}>
+                </c-loan-product-selector>
+            </template>
+
+            <!-- STEP 2: Applicant Details -->
+            <template if:true={isStep2}>
+                <c-applicant-details-form
+                    onformvalid={handleApplicantValid}
+                    selected-product={selectedProduct}>
+                </c-applicant-details-form>
+            </template>
+
+            <!-- STEP 3: Loan Details & Eligibility -->
+            <template if:true={isStep3}>
+                <c-loan-eligibility-checker
+                    application-id={applicationId}
+                    selected-product={selectedProduct}
+                    onapplicationupdated={handleApplicationUpdated}>
+                </c-loan-eligibility-checker>
+            </template>
+
+            <!-- STEP 4: Document Checklist -->
+            <template if:true={isStep4}>
+                <c-document-checklist
+                    application-id={applicationId}
+                    onallcomplete={handleDocsComplete}>
+                </c-document-checklist>
+            </template>
+
+            <!-- STEP 5: Collateral (for secured loans) -->
+            <template if:true={isStep5}>
+                <c-collateral-form
+                    application-id={applicationId}
+                    selected-product={selectedProduct}
+                    oncollateralsaved={handleCollateralSaved}>
+                </c-collateral-form>
+            </template>
+
+            <!-- STEP 6: Review & Submit -->
+            <template if:true={isStep6}>
+                <c-loan-offer-view
+                    application-id={applicationId}
+                    onsanctioned={handleSanctioned}>
+                </c-loan-offer-view>
+            </template>
+
+            <!-- Completion Screen -->
+            <template if:true={isComplete}>
+                <div class="slds-illustration slds-illustration_large slds-m-around_large">
+                    <div class="slds-illustration__svg" aria-hidden="true">
+                        <lightning-icon icon-name="utility:check" size="large" variant="success"></lightning-icon>
+                    </div>
+                    <div class="slds-illustration__figure">
+                        <h3 class="slds-text-heading_medium slds-m-top_medium">Application Submitted!</h3>
+                        <p class="slds-text-body_regular slds-m-top_small slds-text-color_weak">
+                            Your loan application <strong>{applicationNumber}</strong> has been submitted for review.
+                            Our team will contact you within 2 business days.
+                        </p>
+                        <div class="slds-m-top_medium">
+                            <lightning-button
+                                label="View Application"
+                                variant="brand"
+                                onclick={navigateToApplication}>
+                            </lightning-button>
+                            <lightning-button
+                                label="New Application"
+                                class="slds-m-left_small"
+                                onclick={resetWizard}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Footer Navigation -->
+        <template if:false={isComplete}>
+            <div class="slds-card__footer slds-grid slds-grid_align-spread">
+                <div>
+                    <lightning-button
+                        label="Back"
+                        onclick={handleBack}
+                        disabled={isFirstStep}
+                        if:false={isStep1}>
+                    </lightning-button>
+                </div>
+                <div class="slds-text-color_weak slds-text-body_small slds-align-middle">
+                    Step {currentStepNumber} of {totalSteps}
+                </div>
+                <div>
+                    <template if:false={isLastStep}>
+                        <lightning-button
+                            label={nextButtonLabel}
+                            variant="brand"
+                            onclick={handleNext}
+                            disabled={isNextDisabled}>
+                        </lightning-button>
+                    </template>
+                    <template if:true={isLastStep}>
+                        <lightning-button
+                            label="Submit Application"
+                            variant="success"
+                            onclick={handleSubmit}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Loading spinner overlay -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Processing..." size="medium"></lightning-spinner>
+        </template>
+    </div>
+</template>

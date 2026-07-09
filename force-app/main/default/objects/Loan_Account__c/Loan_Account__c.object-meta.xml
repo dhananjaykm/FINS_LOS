@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Loan Account created after initial disbursement. Represents the live loan for servicing and tracking.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Loan Account</label>
+    <nameField>
+        <label>Loan Account Number</label>
+        <displayFormat>LA-{YYYY}-{0000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Loan Accounts</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Loan Accounts</relationshipLabel>
+        <relationshipName>Loan_Accounts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Account__c</fullName>
+        <label>Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Loan Accounts</relationshipLabel>
+        <relationshipName>Loan_Accounts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Loan_Product__c</fullName>
+        <label>Loan Product</label>
+        <referenceTo>Loan_Product_Master__c</referenceTo>
+        <relationshipLabel>Loan Accounts</relationshipLabel>
+        <relationshipName>Loan_Accounts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Principal_Amount__c</fullName>
+        <label>Principal Amount</label>
+        <precision>18</precision>
+        <required>true</required>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Outstanding_Balance__c</fullName>
+        <label>Outstanding Balance</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Interest_Rate__c</fullName>
+        <label>Interest Rate (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>EMI_Amount__c</fullName>
+        <label>EMI Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Tenure_Months__c</fullName>
+        <label>Tenure (Months)</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>EMI_Due_Date__c</fullName>
+        <label>EMI Due Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Next_EMI_Date__c</fullName>
+        <label>Next EMI Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Disbursement_Date__c</fullName>
+        <label>Disbursement Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Maturity_Date__c</fullName>
+        <label>Maturity Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Account_Status__c</fullName>
+        <label>Account Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Active</fullName><default>true</default><label>Active</label></value>
+                <value><fullName>NPA</fullName><default>false</default><label>NPA</label></value>
+                <value><fullName>Closed</fullName><default>false</default><label>Closed</label></value>
+                <value><fullName>Written Off</fullName><default>false</default><label>Written Off</label></value>
+                <value><fullName>Foreclosed</fullName><default>false</default><label>Foreclosed</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>NACH_Registered__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>NACH Registered</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>EMI_Paid__c</fullName>
+        <label>EMIs Paid</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>EMI_Remaining__c</fullName>
+        <label>EMIs Remaining</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>DPD__c</fullName>
+        <description>Days Past Due on the earliest unpaid installment.</description>
+        <label>DPD</label>
+        <precision>5</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>DPD_Bucket__c</fullName>
+        <label>DPD Bucket</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Current</fullName><default>true</default><label>Current</label></value>
+                <value><fullName>1-30</fullName><default>false</default><label>1-30</label></value>
+                <value><fullName>31-60</fullName><default>false</default><label>31-60</label></value>
+                <value><fullName>61-90</fullName><default>false</default><label>61-90</label></value>
+                <value><fullName>90+</fullName><default>false</default><label>90+</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>NPA_Classification__c</fullName>
+        <label>NPA Classification</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Standard</fullName><default>true</default><label>Standard</label></value>
+                <value><fullName>SMA-0</fullName><default>false</default><label>SMA-0</label></value>
+                <value><fullName>SMA-1</fullName><default>false</default><label>SMA-1</label></value>
+                <value><fullName>SMA-2</fullName><default>false</default><label>SMA-2</label></value>
+                <value><fullName>NPA</fullName><default>false</default><label>NPA</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Overdue_Amount__c</fullName>
+        <label>Overdue Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Penal_Interest__c</fullName>
+        <label>Penal Interest Accrued</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Accrued_Interest__c</fullName>
+        <label>Accrued Interest</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Last_Accrual_Date__c</fullName>
+        <label>Last Accrual Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Total_Paid__c</fullName>
+        <label>Total Paid</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Asset__c</fullName>
+        <label>Asset</label>
+        <referenceTo>Asset</referenceTo>
+        <relationshipLabel>Loan Accounts</relationshipLabel>
+        <relationshipName>Loan_Accounts</relationshipName>
+        <type>Lookup</type>
+    </fields>
+</CustomObject>

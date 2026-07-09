@@ -1,0 +1,33 @@
+.los-panel-section-title { font-size: .875rem; font-weight: 700; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--slds-g-color-neutral-base-88, #e0dedc); }
+
+.los-risk-grades { display: flex; gap: .375rem; flex-wrap: wrap; margin-top: .375rem; }
+.los-grade-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--slds-g-color-neutral-base-75, #c9c7c5);
+    background: white; font-weight: 800; font-size: .875rem; cursor: pointer; transition: all .15s;
+}
+.los-grade-btn--active { border-width: 3px; transform: scale(1.15); }
+.los-grade-btn--Aplus.los-grade-btn--active  { background: #0a3622; color: white; border-color: #0a3622; }
+.los-grade-btn--A.los-grade-btn--active      { background: #2e844a; color: white; border-color: #2e844a; }
+.los-grade-btn--Bplus.los-grade-btn--active  { background: #0176d3; color: white; border-color: #0176d3; }
+.los-grade-btn--B.los-grade-btn--active      { background: #e6a817; color: white; border-color: #e6a817; }
+.los-grade-btn--C.los-grade-btn--active      { background: #dd8000; color: white; border-color: #dd8000; }
+.los-grade-btn--D.los-grade-btn--active      { background: #ba0517; color: white; border-color: #ba0517; }
+
+.los-decision-group { display: flex; gap: .625rem; flex-wrap: wrap; margin-top: .375rem; }
+.los-decision-option {
+    display: flex; align-items: center; gap: .375rem;
+    padding: .5rem .875rem; border: 2px solid var(--slds-g-color-neutral-base-75, #c9c7c5);
+    border-radius: .5rem; cursor: pointer; font-size: .8125rem; font-weight: 500; transition: all .15s;
+}
+.los-decision-option input[type="radio"] { margin: 0; }
+.los-decision-option--active { border-color: var(--slds-g-color-brand-base-40, #0176d3); background: var(--slds-g-color-brand-base-95, #ecf5fe); }
+.los-decision-option--reject.los-decision-option--active { border-color: #ba0517; background: #f8d7da; }
+
+.los-uw-emi-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--slds-g-color-brand-base-95, #ecf5fe);
+    border: 1px solid var(--slds-g-color-brand-base-80, #c0e0ff);
+    border-radius: .5rem; padding: .75rem 1rem; margin-bottom: .75rem;
+}
+.los-uw-emi-label { font-size: .8125rem; color: var(--slds-g-color-neutral-base-50); }
+.los-uw-emi-value { font-size: 1.25rem; font-weight: 800; color: var(--slds-g-color-brand-base-40, #0176d3); }

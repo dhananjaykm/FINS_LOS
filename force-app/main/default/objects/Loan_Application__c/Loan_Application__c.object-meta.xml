@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Core transaction object for the Loan Origination System. Tracks every loan application from lead to disbursement.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>true</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Loan Application</label>
+    <nameField>
+        <label>Application Number</label>
+        <displayFormat>LOS-{YYYY}-{0000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Loan Applications</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Product__c</fullName>
+        <label>Loan Product</label>
+        <referenceTo>Loan_Product_Master__c</referenceTo>
+        <relationshipLabel>Loan Applications</relationshipLabel>
+        <relationshipName>Loan_Applications</relationshipName>
+        <type>Lookup</type>
+        <required>true</required>
+        <deleteConstraint>Restrict</deleteConstraint>
+    </fields>
+    <fields>
+        <fullName>Primary_Applicant__c</fullName>
+        <label>Primary Applicant</label>
+        <referenceTo>LOS_Applicant__c</referenceTo>
+        <relationshipLabel>Primary Loan Applications</relationshipLabel>
+        <relationshipName>Primary_Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Lead__c</fullName>
+        <label>Lead</label>
+        <referenceTo>Lead</referenceTo>
+        <relationshipLabel>Loan Applications</relationshipLabel>
+        <relationshipName>Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Account__c</fullName>
+        <label>Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Loan Applications</relationshipLabel>
+        <relationshipName>Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Requested_Amount__c</fullName>
+        <description>Loan amount requested by applicant</description>
+        <label>Requested Amount</label>
+        <precision>18</precision>
+        <required>true</required>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Requested_Tenure_Months__c</fullName>
+        <description>Requested loan tenure in months</description>
+        <label>Requested Tenure (Months)</label>
+        <precision>4</precision>
+        <required>true</required>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Application_Stage__c</fullName>
+        <description>Current stage of the loan application in the origination journey</description>
+        <label>Application Stage</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>false</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Lead</fullName><default>false</default><label>Lead</label></value>
+                <value><fullName>Application</fullName><default>true</default><label>Application</label></value>
+                <value><fullName>KYC</fullName><default>false</default><label>KYC</label></value>
+                <value><fullName>Document Collection</fullName><default>false</default><label>Document Collection</label></value>
+                <value><fullName>Property Evaluation</fullName><default>false</default><label>Property Evaluation</label></value>
+                <value><fullName>Legal Verification</fullName><default>false</default><label>Legal Verification</label></value>
+                <value><fullName>Technical Verification</fullName><default>false</default><label>Technical Verification</label></value>
+                <value><fullName>GST Verification</fullName><default>false</default><label>GST Verification</label></value>
+                <value><fullName>Bank Statement Analysis</fullName><default>false</default><label>Bank Statement Analysis</label></value>
+                <value><fullName>Gold Appraisal</fullName><default>false</default><label>Gold Appraisal</label></value>
+                <value><fullName>Income Verification</fullName><default>false</default><label>Income Verification</label></value>
+                <value><fullName>Credit Bureau</fullName><default>false</default><label>Credit Bureau</label></value>
+                <value><fullName>Credit Assessment</fullName><default>false</default><label>Credit Assessment</label></value>
+                <value><fullName>Financial Assessment</fullName><default>false</default><label>Financial Assessment</label></value>
+                <value><fullName>Collateral Review</fullName><default>false</default><label>Collateral Review</label></value>
+                <value><fullName>Underwriting</fullName><default>false</default><label>Underwriting</label></value>
+                <value><fullName>Approval</fullName><default>false</default><label>Approval</label></value>
+                <value><fullName>Sanction</fullName><default>false</default><label>Sanction</label></value>
+                <value><fullName>E-Sign</fullName><default>false</default><label>E-Sign</label></value>
+                <value><fullName>Mortgage Creation</fullName><default>false</default><label>Mortgage Creation</label></value>
+                <value><fullName>Disbursement</fullName><default>false</default><label>Disbursement</label></value>
+                <value><fullName>Rejected</fullName><default>false</default><label>Rejected</label></value>
+                <value><fullName>Withdrawn</fullName><default>false</default><label>Withdrawn</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Application_Status__c</fullName>
+        <label>Application Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Draft</fullName><default>true</default><label>Draft</label></value>
+                <value><fullName>Submitted</fullName><default>false</default><label>Submitted</label></value>
+                <value><fullName>In Progress</fullName><default>false</default><label>In Progress</label></value>
+                <value><fullName>Pending Approval</fullName><default>false</default><label>Pending Approval</label></value>
+                <value><fullName>Approved</fullName><default>false</default><label>Approved</label></value>
+                <value><fullName>Rejected</fullName><default>false</default><label>Rejected</label></value>
+                <value><fullName>Disbursed</fullName><default>false</default><label>Disbursed</label></value>
+                <value><fullName>Cancelled</fullName><default>false</default><label>Cancelled</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Purpose__c</fullName>
+        <label>Loan Purpose</label>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Sanction_Amount__c</fullName>
+        <description>Sanctioned loan amount after credit assessment</description>
+        <label>Sanction Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Sanction_Tenure_Months__c</fullName>
+        <label>Sanction Tenure (Months)</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Interest_Rate__c</fullName>
+        <label>Interest Rate (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>EMI_Amount__c</fullName>
+        <description>Calculated monthly EMI</description>
+        <label>EMI Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Submission_Date__c</fullName>
+        <label>Submission Date</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Sanction_Date__c</fullName>
+        <label>Sanction Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Disbursement_Date__c</fullName>
+        <label>Disbursement Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Branch_Code__c</fullName>
+        <label>Branch Code</label>
+        <length>10</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Assigned_To__c</fullName>
+        <label>Assigned To</label>
+        <referenceTo>User</referenceTo>
+        <relationshipName>Assigned_Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Rejection_Reason__c</fullName>
+        <label>Rejection Reason</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Is_Eligible__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Is Eligible</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Eligibility_Notes__c</fullName>
+        <label>Eligibility Notes</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Opportunity__c</fullName>
+        <label>Opportunity</label>
+        <referenceTo>Opportunity</referenceTo>
+        <relationshipLabel>Loan Applications</relationshipLabel>
+        <relationshipName>Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Stage_Entered_Date__c</fullName>
+        <description>Timestamp when the application entered its current stage. Drives SLA computation.</description>
+        <label>Stage Entered Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>SLA_Due_Date__c</fullName>
+        <label>SLA Due Date</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>SLA_Breached__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>SLA Breached</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Days_In_Stage__c</fullName>
+        <description>Number of days the application has been in the current stage.</description>
+        <label>Days In Stage</label>
+        <formula>IF(ISBLANK(Stage_Entered_Date__c), 0, TODAY() - Stage_Entered_Date__c)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <precision>5</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Is_Locked__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Once disbursed, the application is locked against edits.</description>
+        <label>Is Locked</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Deviation_Requested__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Deviation Requested</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Deviation_Approved__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Deviation Approved</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Deviation_Reason__c</fullName>
+        <label>Deviation Reason</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Co_Applicant_Required__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Co-Applicant Required</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Total_Disbursed__c</fullName>
+        <label>Total Disbursed</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Outstanding_Conditions__c</fullName>
+        <label>Outstanding Conditions</label>
+        <length>5000</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Escalation_Level__c</fullName>
+        <defaultValue>0</defaultValue>
+        <label>Escalation Level</label>
+        <precision>2</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Last_Activity_Date__c</fullName>
+        <label>Last Activity Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>External_Bureau_Status__c</fullName>
+        <label>External Bureau Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><default>true</default><label>Not Started</label></value>
+                <value><fullName>Pending</fullName><default>false</default><label>Pending</label></value>
+                <value><fullName>Success</fullName><default>false</default><label>Success</label></value>
+                <value><fullName>Failed</fullName><default>false</default><label>Failed</label></value>
+                <value><fullName>Timeout</fullName><default>false</default><label>Timeout</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>KYC_Status__c</fullName>
+        <label>KYC Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Pending</fullName><default>true</default><label>Pending</label></value>
+                <value><fullName>In Progress</fullName><default>false</default><label>In Progress</label></value>
+                <value><fullName>Verified</fullName><default>false</default><label>Verified</label></value>
+                <value><fullName>Failed</fullName><default>false</default><label>Failed</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Penny_Drop_Status__c</fullName>
+        <label>Penny Drop Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><default>true</default><label>Not Started</label></value>
+                <value><fullName>Pending</fullName><default>false</default><label>Pending</label></value>
+                <value><fullName>Success</fullName><default>false</default><label>Success</label></value>
+                <value><fullName>Failed</fullName><default>false</default><label>Failed</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Instant_Decision__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Set when the application was auto-decisioned (BNPL/POS instant decisioning).</description>
+        <label>Instant Decision</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Down_Payment__c</fullName>
+        <label>Down Payment</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Subvention_Amount__c</fullName>
+        <description>Merchant subvention captured for no-cost EMI.</description>
+        <label>Subvention Amount</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Lending_Group__c</fullName>
+        <label>Lending Group</label>
+        <referenceTo>Lending_Group__c</referenceTo>
+        <relationshipLabel>Loan Applications</relationshipLabel>
+        <relationshipName>Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Merchant_Store__c</fullName>
+        <label>Merchant Store</label>
+        <referenceTo>Merchant_Store__c</referenceTo>
+        <relationshipLabel>Loan Applications</relationshipLabel>
+        <relationshipName>Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Financed_Product__c</fullName>
+        <label>Financed Product</label>
+        <referenceTo>Product2</referenceTo>
+        <relationshipLabel>Loan Applications</relationshipLabel>
+        <relationshipName>Loan_Applications</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <recordTypes>
+        <fullName>Home_Loan</fullName>
+        <active>true</active>
+        <description>Record type for Home Loan applications - includes property evaluation, legal and technical verification stages</description>
+        <label>Home Loan</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Personal_Loan</fullName>
+        <active>true</active>
+        <description>Record type for Personal Loan applications - salaried and self-employed individuals</description>
+        <label>Personal Loan</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Auto_Loan</fullName>
+        <active>true</active>
+        <description>Record type for Auto Loan applications - new and used vehicles</description>
+        <label>Auto Loan</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Commercial_Loan</fullName>
+        <active>true</active>
+        <description>Record type for Commercial Loan applications - MSME, working capital, term loans</description>
+        <label>Commercial Loan</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Agriculture_Loan</fullName>
+        <active>true</active>
+        <description>Record type for Agriculture Loan applications - crop finance, gold loan, tractor loans</description>
+        <label>Agriculture Loan</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Retail_Loan</fullName>
+        <active>true</active>
+        <description>Record type for Retail Loan applications - consumer and education loans</description>
+        <label>Retail Loan</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Microfinance_Loan</fullName>
+        <active>true</active>
+        <description>Joint Liability Group (JLG/SHG) microfinance lending with weekly/fortnightly collections.</description>
+        <label>Microfinance Loan</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>BNPL</fullName>
+        <active>true</active>
+        <description>Buy Now Pay Later short-tenor financing with instant decisioning.</description>
+        <label>BNPL</label>
+    </recordTypes>
+    <recordTypes>
+        <fullName>Consumer_Durable_Loan</fullName>
+        <active>true</active>
+        <description>Retail point-of-sale consumer durable financing with merchant subvention/no-cost EMI.</description>
+        <label>Consumer Durable Loan</label>
+    </recordTypes>
+</CustomObject>

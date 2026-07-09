@@ -1,0 +1,78 @@
+<template>
+    <div class="los-stage-panel">
+        <h3 class="los-panel-section-title">KYC Verification</h3>
+
+        <!-- Applicant summary card -->
+        <div class="los-kyc-card slds-m-bottom_medium">
+            <div class="los-kyc-card__row">
+                <span class="los-kyc-card__label">Applicant</span>
+                <span class="los-kyc-card__value">{applicantName}</span>
+            </div>
+            <div class="los-kyc-card__row">
+                <span class="los-kyc-card__label">Type</span>
+                <span class="los-kyc-card__value">{applicantType}</span>
+            </div>
+            <div class="los-kyc-card__row">
+                <span class="los-kyc-card__label">Mobile</span>
+                <span class="los-kyc-card__value">{applicantMobile}</span>
+            </div>
+            <div class="los-kyc-card__row">
+                <span class="los-kyc-card__label">PAN</span>
+                <span class="los-kyc-card__value">{applicantPAN}</span>
+            </div>
+            <div class="los-kyc-card__row">
+                <span class="los-kyc-card__label">DOB / Incorporation</span>
+                <span class="los-kyc-card__value">{applicantDOB}</span>
+            </div>
+        </div>
+
+        <!-- KYC Form -->
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <div class="los-kyc-toggle-row">
+                    <span class="slds-text-body_regular slds-text-title_bold">KYC Verified</span>
+                    <label class="los-toggle">
+                        <input type="checkbox" checked={isVerified} onchange={handleVerifiedChange} />
+                        <span class="los-toggle__slider"></span>
+                    </label>
+                    <span class={verifiedLabel.css}>{verifiedLabel.text}</span>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Credit Score (from Bureau)" name="creditScore"
+                    value={creditScore} min="300" max="900" step="1"
+                    onchange={handleScoreChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea label="Remarks" value={remarks} onchange={handleRemarksChange}
+                    placeholder="Any KYC observations or flags..." class="slds-m-bottom_medium"></lightning-textarea>
+            </div>
+        </div>
+
+        <!-- Credit score gauge -->
+        <template if:true={creditScore}>
+            <div class="los-score-gauge slds-m-bottom_medium">
+                <div class="los-score-gauge__bar" style={scoreBarStyle}>
+                    <div class="los-score-gauge__fill" style={scoreFillStyle}></div>
+                    <div class="los-score-gauge__marker" style={scoreMarkerStyle}></div>
+                </div>
+                <div class="los-score-gauge__labels">
+                    <span>300 – Poor</span>
+                    <span>500 – Fair</span>
+                    <span>700 – Good</span>
+                    <span>800 – Excellent</span>
+                </div>
+                <p class="los-score-value slds-m-top_x-small">{scoreLabel}</p>
+            </div>
+        </template>
+
+        <lightning-button label="Save KYC & Advance" variant="brand"
+            icon-name="utility:forward" onclick={handleSave}
+            disabled={isProcessing}></lightning-button>
+        <template if:true={isProcessing}>
+            <lightning-spinner size="small" alternative-text="Processing..."></lightning-spinner>
+        </template>
+    </div>
+</template>

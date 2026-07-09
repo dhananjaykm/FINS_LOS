@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Idempotency + retry ledger for async integrations (bureau, KYC, penny-drop, disbursement, core-lending) and batch error capture.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Integration Log</label>
+    <nameField>
+        <label>Integration Log Number</label>
+        <displayFormat>ILOG-{000000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Integration Logs</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Integration Logs</relationshipLabel>
+        <relationshipName>Integration_Logs</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Integration_Type__c</fullName>
+        <label>Integration Type</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>false</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Bureau</fullName><default>false</default><label>Bureau</label></value>
+                <value><fullName>KYC</fullName><default>false</default><label>KYC</label></value>
+                <value><fullName>Penny Drop</fullName><default>false</default><label>Penny Drop</label></value>
+                <value><fullName>Disbursement</fullName><default>false</default><label>Disbursement</label></value>
+                <value><fullName>Core Lending</fullName><default>false</default><label>Core Lending</label></value>
+                <value><fullName>eSign</fullName><default>false</default><label>eSign</label></value>
+                <value><fullName>Email</fullName><default>false</default><label>Email</label></value>
+                <value><fullName>Batch</fullName><default>false</default><label>Batch</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Idempotency_Key__c</fullName>
+        <externalId>true</externalId>
+        <label>Idempotency Key</label>
+        <length>120</length>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+    <fields>
+        <fullName>Direction__c</fullName>
+        <label>Direction</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Outbound</fullName><default>true</default><label>Outbound</label></value>
+                <value><fullName>Inbound</fullName><default>false</default><label>Inbound</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Pending</fullName><default>true</default><label>Pending</label></value>
+                <value><fullName>Success</fullName><default>false</default><label>Success</label></value>
+                <value><fullName>Failed</fullName><default>false</default><label>Failed</label></value>
+                <value><fullName>Retrying</fullName><default>false</default><label>Retrying</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Retry_Count__c</fullName>
+        <defaultValue>0</defaultValue>
+        <label>Retry Count</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Max_Retries__c</fullName>
+        <defaultValue>3</defaultValue>
+        <label>Max Retries</label>
+        <precision>3</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Request_Payload__c</fullName>
+        <label>Request Payload</label>
+        <length>32768</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Response_Payload__c</fullName>
+        <label>Response Payload</label>
+        <length>32768</length>
+        <type>LongTextArea</type>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Error_Message__c</fullName>
+        <label>Error Message</label>
+        <length>2000</length>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Last_Attempt__c</fullName>
+        <label>Last Attempt</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Related_Record_Id__c</fullName>
+        <label>Related Record Id</label>
+        <length>18</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+</CustomObject>

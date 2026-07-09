@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Loan Origination System - manage the end-to-end loan journey from application to disbursement.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <label>Loan Origination System</label>
+    <navType>Standard</navType>
+    <tabs>Loan_Origination_Dashboard</tabs>
+    <tabs>Loan_Processing_Console</tabs>
+    <tabs>Loan_Application__c</tabs>
+    <tabs>Loan_Product_Master__c</tabs>
+    <tabs>LOS_Applicant__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

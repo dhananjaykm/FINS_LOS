@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>LOS SLA Config</label>
+    <pluralLabel>LOS SLA Configs</pluralLabel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Workflow_Type__c</fullName>
+        <label>Workflow Type</label>
+        <length>40</length>
+        <type>Text</type>
+    </fields>
+    <fields>
+        <fullName>Stage__c</fullName>
+        <label>Stage</label>
+        <length>80</length>
+        <type>Text</type>
+    </fields>
+    <fields>
+        <fullName>SLA_Hours__c</fullName>
+        <label>SLA Hours</label>
+        <precision>6</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Escalation_Hours__c</fullName>
+        <label>Escalation Hours</label>
+        <precision>6</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+</CustomObject>

@@ -1,0 +1,44 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="utility:notification">
+        <span slot="actions" class="slds-badge">{alertCount}</span>
+        <div class="slds-p-horizontal_small">
+            <template lwc:if={hasAlerts}>
+                <template for:each={alerts} for:item="alert">
+                    <div key={alert.Id} class={alert.theme}>
+                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <div class="slds-media slds-media_center">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name={alert.iconName} size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <p class="slds-text-title_bold">{alert.Title__c}</p>
+                                    <p class="slds-text-body_small">{alert.Message__c}</p>
+                                </div>
+                            </div>
+                            <div class="slds-no-flex">
+                                <lightning-button-group>
+                                    <lightning-button
+                                        label="Acknowledge"
+                                        data-id={alert.Id}
+                                        onclick={handleAcknowledge}
+                                        variant="brand-outline"
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="Dismiss"
+                                        data-id={alert.Id}
+                                        onclick={handleDismiss}
+                                    ></lightning-button>
+                                </lightning-button-group>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <div class="slds-align_absolute-center slds-p-vertical_medium slds-text-color_weak">
+                    No active alerts.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

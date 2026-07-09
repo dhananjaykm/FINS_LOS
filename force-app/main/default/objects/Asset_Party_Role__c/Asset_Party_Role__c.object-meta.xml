@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Party-to-financed-asset relationship (owner/co-owner/nominee) with ownership share for joint ownership.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Asset Party Role</label>
+    <nameField>
+        <label>Asset Party Role Number</label>
+        <displayFormat>APR-{000000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Asset Party Roles</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Asset__c</fullName>
+        <label>Asset</label>
+        <referenceTo>Asset</referenceTo>
+        <relationshipLabel>Asset Party Roles</relationshipLabel>
+        <relationshipName>Asset_Party_Roles</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Applicant__c</fullName>
+        <label>Applicant</label>
+        <referenceTo>LOS_Applicant__c</referenceTo>
+        <relationshipLabel>Asset Party Roles</relationshipLabel>
+        <relationshipName>Asset_Party_Roles</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Role__c</fullName>
+        <label>Role</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Owner</fullName><default>true</default><label>Owner</label></value>
+                <value><fullName>Co-owner</fullName><default>false</default><label>Co-owner</label></value>
+                <value><fullName>Nominee</fullName><default>false</default><label>Nominee</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Ownership_Share__c</fullName>
+        <label>Ownership Share (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+</CustomObject>

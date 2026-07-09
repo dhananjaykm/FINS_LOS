@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Junction linking a Loan Application to its parties (Account/Contact/Applicant) with role, ownership and liability shares for joint accounts.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Loan Party</label>
+    <nameField>
+        <label>Loan Party Number</label>
+        <displayFormat>LP-{000000000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Loan Parties</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Loan_Application__c</fullName>
+        <label>Loan Application</label>
+        <referenceTo>Loan_Application__c</referenceTo>
+        <relationshipLabel>Loan Parties</relationshipLabel>
+        <relationshipName>Loan_Parties</relationshipName>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Party_Account__c</fullName>
+        <label>Party Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Loan Parties</relationshipLabel>
+        <relationshipName>Loan_Parties</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Party_Contact__c</fullName>
+        <label>Party Contact</label>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Loan Parties</relationshipLabel>
+        <relationshipName>Loan_Parties</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Applicant__c</fullName>
+        <label>Applicant</label>
+        <referenceTo>LOS_Applicant__c</referenceTo>
+        <relationshipLabel>Loan Parties</relationshipLabel>
+        <relationshipName>Loan_Parties</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Role__c</fullName>
+        <label>Role</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Primary Borrower</fullName><default>true</default><label>Primary Borrower</label></value>
+                <value><fullName>Co-Borrower</fullName><default>false</default><label>Co-Borrower</label></value>
+                <value><fullName>Co-Applicant</fullName><default>false</default><label>Co-Applicant</label></value>
+                <value><fullName>Guarantor</fullName><default>false</default><label>Guarantor</label></value>
+                <value><fullName>Nominee</fullName><default>false</default><label>Nominee</label></value>
+                <value><fullName>Beneficial Owner</fullName><default>false</default><label>Beneficial Owner</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Is_Primary__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Is Primary</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Ownership_Share__c</fullName>
+        <label>Ownership Share (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Liability_Share__c</fullName>
+        <label>Liability Share (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Income_Considered__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Income Considered</label>
+        <type>Checkbox</type>
+    </fields>
+</CustomObject>

@@ -1,0 +1,123 @@
+<template>
+    <div class="slds-p-around_medium">
+        <div class="slds-text-heading_small slds-m-bottom_medium">
+            <lightning-icon icon-name="utility:product_workspace" size="small" class="slds-m-right_x-small"></lightning-icon>
+            Select a Loan Product
+        </div>
+
+        <!-- Loading state -->
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner alternative-text="Loading products..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template if:true={hasError}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <!-- Category Filter Tabs -->
+            <div class="slds-m-bottom_medium">
+                <lightning-button-group>
+                    <lightning-button
+                        label="All"
+                        variant={allButtonVariant}
+                        onclick={handleCategoryAll}>
+                    </lightning-button>
+                    <template for:each={categories} for:item="cat">
+                        <lightning-button
+                            key={cat}
+                            label={cat}
+                            variant={cat.buttonVariant}
+                            data-category={cat}
+                            onclick={handleCategoryFilter}>
+                        </lightning-button>
+                    </template>
+                </lightning-button-group>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <template for:each={filteredProducts} for:item="product">
+                    <div key={product.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_small">
+                        <div class={product.cardCss} data-product-id={product.Id} onclick={handleProductClick}
+                             role="button" tabindex="0" onkeypress={handleProductKeypress}>
+                            <div class="slds-media slds-media_center slds-m-bottom_x-small">
+                                <div class="slds-media__figure">
+                                    <lightning-icon
+                                        icon-name={product.iconName}
+                                        size="medium"
+                                        alternative-text={product.Name}>
+                                    </lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h3 class="slds-text-heading_x-small">{product.Name}</h3>
+                                    <p class="slds-text-body_small slds-text-color_weak">{product.Major_Category__c}</p>
+                                </div>
+                                <template if:true={product.isSelected}>
+                                    <div class="los-selected-check">
+                                        <lightning-icon icon-name="utility:check" size="x-small" variant="inverse"></lightning-icon>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <div class="slds-grid slds-wrap slds-gutters_xx-small los-product-stats">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="slds-text-body_small slds-text-color_weak">Min Amount</p>
+                                    <p class="slds-text-body_regular slds-text-title_bold">{product.minAmountFormatted}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="slds-text-body_small slds-text-color_weak">Max Amount</p>
+                                    <p class="slds-text-body_regular slds-text-title_bold">{product.maxAmountFormatted}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-top_xx-small">
+                                    <p class="slds-text-body_small slds-text-color_weak">Interest Rate</p>
+                                    <p class="slds-text-body_regular">{product.rateFormatted}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-top_xx-small">
+                                    <p class="slds-text-body_small slds-text-color_weak">Max Tenure</p>
+                                    <p class="slds-text-body_regular">{product.tenureFormatted}</p>
+                                </div>
+                            </div>
+
+                            <div class="slds-m-top_x-small">
+                                <lightning-badge label={product.Security_Type__c}
+                                    class={product.securityBadgeCss}>
+                                </lightning-badge>
+                                <lightning-badge label={product.Product_Category__c}
+                                    class="slds-m-left_xx-small los-category-badge">
+                                </lightning-badge>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Empty state -->
+            <template if:true={hasNoProducts}>
+                <div class="slds-illustration slds-illustration_small slds-m-around_large">
+                    <lightning-icon icon-name="utility:search" size="medium" class="slds-m-bottom_small"></lightning-icon>
+                    <h3 class="slds-text-heading_small">No products found</h3>
+                    <p class="slds-text-color_weak">Try selecting a different category.</p>
+                </div>
+            </template>
+
+            <!-- Selected Product Summary -->
+            <template if:true={selectedProduct}>
+                <div class="slds-box slds-theme_shade slds-m-top_medium los-selected-summary">
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                        <div>
+                            <p class="slds-text-body_small slds-text-color_weak">Selected Product</p>
+                            <p class="slds-text-heading_x-small">{selectedProduct.Name}</p>
+                        </div>
+                        <lightning-icon icon-name="utility:check_filled" size="small" variant="success"></lightning-icon>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

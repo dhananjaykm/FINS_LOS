@@ -1,0 +1,73 @@
+<template>
+    <div class="los-stage-panel">
+        <h3 class="los-panel-section-title">Disbursement</h3>
+
+        <!-- Sanction summary -->
+        <div class="los-disb-sanction-card slds-m-bottom_medium">
+            <div class="los-disb-sanction-row">
+                <span class="los-disb-label">Sanctioned Amount</span>
+                <span class="los-disb-val">{sanctionedAmountFmt}</span>
+            </div>
+            <div class="los-disb-sanction-row">
+                <span class="los-disb-label">Monthly EMI</span>
+                <span class="los-disb-val">{emiFmt}</span>
+            </div>
+            <div class="los-disb-sanction-row">
+                <span class="los-disb-label">Rate</span>
+                <span class="los-disb-val">{interestRate}% p.a.</span>
+            </div>
+            <div class="los-disb-sanction-row">
+                <span class="los-disb-label">Tenure</span>
+                <span class="los-disb-val">{tenure} months</span>
+            </div>
+        </div>
+
+        <!-- Tranche selection for partial disbursement -->
+        <div class="los-disb-tranche-row slds-m-bottom_medium">
+            <label class="slds-form-element__label">Disbursement Type</label>
+            <div class="los-tranche-btns">
+                <button class={fullBtn} data-type="full" onclick={handleTypeChange}>Full Disbursement</button>
+                <button class={partialBtn} data-type="partial" onclick={handleTypeChange}>Partial / Tranche</button>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input type="number" label="Disbursement Amount (₹)" name="amount"
+                    value={form.amount} required onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-combobox label="Disbursement Mode" name="mode"
+                    value={form.mode} options={modeOptions} onchange={handleChange} required class="slds-m-bottom_small"></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="Beneficiary Account No." name="beneficiaryAccount"
+                    value={form.beneficiaryAccount} onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="IFSC Code" name="ifsc"
+                    value={form.ifsc} maxlength="11" onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <template if:true={isPartial}>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input type="number" label="Tranche Number" name="trancheNumber"
+                        value={form.trancheNumber} min="1" onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+                </div>
+            </template>
+        </div>
+
+        <!-- Confirmation checklist -->
+        <div class="los-disb-checklist slds-m-top_medium slds-m-bottom_medium">
+            <h4 class="slds-text-body_small slds-text-title_bold slds-m-bottom_x-small">Pre-Disbursement Checklist</h4>
+            <template for:each={preCheckItems} for:item="item">
+                <div key={item.label} class="los-disb-check-item">
+                    <input type="checkbox" checked={item.checked} data-label={item.label} onchange={handleCheckItem} />
+                    <span class="slds-text-body_small slds-m-left_x-small">{item.label}</span>
+                </div>
+            </template>
+        </div>
+
+        <lightning-button label="Process Disbursement" variant="brand"
+            icon-name="utility:upload" onclick={handleSave} disabled={isProcessing}></lightning-button>
+    </div>
+</template>

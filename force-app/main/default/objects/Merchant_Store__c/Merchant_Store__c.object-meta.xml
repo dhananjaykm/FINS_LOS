@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Merchant store location for BNPL / retail point-of-sale financing, linked to a Merchant Account.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Merchant Store</label>
+    <nameField>
+        <label>Store Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Merchant Stores</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Merchant_Account__c</fullName>
+        <label>Merchant Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Merchant Stores</relationshipLabel>
+        <relationshipName>Merchant_Stores</relationshipName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Store_Code__c</fullName>
+        <externalId>true</externalId>
+        <label>Store Code</label>
+        <length>40</length>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+    <fields>
+        <fullName>Location__c</fullName>
+        <label>Location</label>
+        <length>255</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>City__c</fullName>
+        <label>City</label>
+        <length>120</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Subvention_Rate__c</fullName>
+        <label>Subvention Rate (%)</label>
+        <precision>5</precision>
+        <scale>2</scale>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Is_Active__c</fullName>
+        <defaultValue>true</defaultValue>
+        <label>Is Active</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Daily_BNPL_Limit__c</fullName>
+        <label>Daily BNPL Limit</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+</CustomObject>

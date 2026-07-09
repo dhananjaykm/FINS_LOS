@@ -1,0 +1,17 @@
+.los-section-header {
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--slds-g-color-brand-base-40, #0176d3);
+    margin-bottom: 1rem !important;
+}
+
+.los-emi-preview {
+    border-left: 4px solid var(--slds-g-color-brand-base-40, #0176d3);
+    background: var(--slds-g-color-brand-base-95, #f3f8ff) !important;
+}
+
+.los-emi-amount {
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+    font-weight: 700;
+    font-size: 1.5rem;
+}

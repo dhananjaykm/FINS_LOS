@@ -1,0 +1,335 @@
+/* ──────────────────────────────────────────────────────
+   LOAN PROCESSING CONSOLE – FULL-SCREEN SHELL
+   ────────────────────────────────────────────────────── */
+
+.los-console {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    font-family: var(--slds-g-font-family-1, 'Salesforce Sans', Arial, sans-serif);
+}
+
+/* ── TOP BAR ────────────────────────────────────────── */
+
+.los-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 1.25rem;
+    background: linear-gradient(90deg, #032d60 0%, #0176d3 100%);
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    z-index: 100;
+}
+
+.los-topbar__brand {
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.los-topbar__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.01em;
+}
+
+.los-topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.los-topbar__user {
+    font-size: 0.8125rem;
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+}
+
+/* ── CONSOLE BODY (SPLIT) ───────────────────────────── */
+
+.los-console__body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ── LEFT PANEL ─────────────────────────────────────── */
+
+.los-left-panel {
+    width: 340px;
+    min-width: 340px;
+    background: white;
+    border-right: 1px solid var(--slds-g-color-neutral-base-80, #dddbda);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.25s ease, min-width 0.25s ease;
+    flex-shrink: 0;
+}
+
+.los-left-panel--collapsed {
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* ── PANEL TOGGLE ───────────────────────────────────── */
+
+.los-panel-toggle {
+    width: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--slds-g-color-neutral-base-90, #f3f2f2);
+    border-right: 1px solid var(--slds-g-color-neutral-base-80, #dddbda);
+    cursor: pointer;
+    flex-shrink: 0;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    transition: background 0.15s;
+}
+
+.los-panel-toggle:hover {
+    background: var(--slds-g-color-neutral-base-80, #dddbda);
+}
+
+/* ── RIGHT PANEL ────────────────────────────────────── */
+
+.los-right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    position: relative;
+}
+
+/* ── EMPTY STATE ────────────────────────────────────── */
+
+.los-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+}
+
+.los-empty-state__inner {
+    text-align: center;
+    max-width: 400px;
+}
+
+/* ── LOADING OVERLAY ────────────────────────────────── */
+
+.los-loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+/* ── WORKSPACE (tabs + content) ─────────────────────── */
+
+.los-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ── TAB BAR ────────────────────────────────────────── */
+
+.los-tabs {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-bottom: 2px solid var(--slds-g-color-neutral-base-80, #dddbda);
+    padding: 0 1rem;
+    flex-shrink: 0;
+    gap: 0.25rem;
+    overflow-x: auto;
+}
+
+.los-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.625rem 0.875rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--slds-g-color-neutral-base-40, #706e6b);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: color 0.15s;
+}
+
+.los-tab-btn:hover {
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+}
+
+.los-tab-btn--active {
+    color: var(--slds-g-color-brand-base-40, #0176d3);
+    border-bottom-color: var(--slds-g-color-brand-base-40, #0176d3);
+    font-weight: 700;
+}
+
+.los-tab-badge {
+    background: var(--slds-g-color-error-base-40, #ba0517);
+    color: white;
+    border-radius: 10px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* ── TAB CONTENT ────────────────────────────────────── */
+
+.los-tab-content {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--slds-g-color-neutral-base-98, #fafafa);
+}
+
+/* ── WORKFLOW TIMELINE ──────────────────────────────── */
+
+.los-timeline-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 560px;
+}
+
+.los-tl-item {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+}
+
+.los-tl-node-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 32px;
+    flex-shrink: 0;
+}
+
+.los-tl-node {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--slds-g-color-neutral-base-70, #c9c7c5);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.los-tl-node--done {
+    background: var(--slds-g-color-success-base-40, #2e844a);
+    border-color: var(--slds-g-color-success-base-40, #2e844a);
+}
+
+.los-tl-node--current {
+    background: var(--slds-g-color-brand-base-40, #0176d3);
+    border-color: var(--slds-g-color-brand-base-40, #0176d3);
+    box-shadow: 0 0 0 4px rgba(1, 118, 211, 0.18);
+}
+
+.los-tl-node--upcoming {
+    background: var(--slds-g-color-neutral-base-92, #f3f2f2);
+}
+
+.los-pulse {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--slds-g-color-brand-base-40, #0176d3);
+    top: -6px;
+    left: -6px;
+    animation: tlpulse 1.6s ease-out infinite;
+}
+
+@keyframes tlpulse {
+    0%   { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.los-tl-line {
+    width: 2px;
+    flex: 1;
+    min-height: 28px;
+    background: var(--slds-g-color-neutral-base-70, #c9c7c5);
+    margin: 4px 0;
+}
+
+.los-tl-line--done {
+    background: var(--slds-g-color-success-base-40, #2e844a);
+}
+
+.los-tl-label {
+    padding: 0.375rem 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.los-tl-label-text { font-size: 0.8125rem; color: var(--slds-g-color-neutral-base-40, #706e6b); }
+.los-tl-label-text--current { color: var(--slds-g-color-brand-base-40, #0176d3); font-weight: 700; }
+.los-tl-label-text--done { color: var(--slds-g-color-success-base-40, #2e844a); }
+
+.los-tl-current-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--slds-g-color-brand-base-40, #0176d3);
+    color: white;
+}
+
+/* ── TOAST ──────────────────────────────────────────── */
+
+.los-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    max-width: 420px;
+    animation: slideUp 0.3s ease;
+    color: white;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);   opacity: 1; }
+}
+
+.los-toast--success { background: #2e844a; }
+.los-toast--error   { background: #ba0517; }
+.los-toast--warning { background: #dd8000; }
+.los-toast--info    { background: #0176d3; }
+
+.los-toast-close { margin-left: auto; }

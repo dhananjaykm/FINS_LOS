@@ -1,0 +1,101 @@
+.los-workflow-timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 1rem 0;
+    overflow-x: auto;
+}
+
+.los-timeline-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 80px;
+    position: relative;
+}
+
+.los-timeline-node {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.los-node {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--slds-g-color-neutral-base-70, #c9c9c9);
+    background: white;
+    flex-shrink: 0;
+    z-index: 1;
+    margin: 0 auto;
+    position: relative;
+}
+
+.los-node-completed {
+    background: var(--slds-g-color-success-base-40, #2e844a);
+    border-color: var(--slds-g-color-success-base-40, #2e844a);
+}
+
+.los-node-current {
+    background: var(--slds-g-color-brand-base-40, #0176d3);
+    border-color: var(--slds-g-color-brand-base-40, #0176d3);
+    box-shadow: 0 0 0 4px rgba(1, 118, 211, 0.2);
+}
+
+.los-node-upcoming {
+    background: var(--slds-g-color-neutral-base-90, #f3f3f3);
+    border-color: var(--slds-g-color-neutral-base-70, #c9c9c9);
+}
+
+.los-stage-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--slds-g-color-neutral-base-50, #747474);
+}
+
+.los-node-current .los-stage-number {
+    color: white;
+}
+
+.los-connector {
+    flex: 1;
+    height: 2px;
+    background: var(--slds-g-color-neutral-base-70, #c9c9c9);
+}
+
+.los-connector-done {
+    background: var(--slds-g-color-success-base-40, #2e844a);
+}
+
+.los-timeline-label {
+    text-align: center;
+    margin-top: 0.5rem;
+    padding: 0 4px;
+}
+
+.los-pulse-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--slds-g-color-brand-base-40, #0176d3);
+    animation: pulse 1.5s infinite;
+    width: 48px;
+    height: 48px;
+    top: -6px;
+    left: -6px;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.4); }
+}
+
+.los-current-badge {
+    --sds-c-badge-color-background: var(--slds-g-color-brand-base-40, #0176d3);
+    --sds-c-badge-text-color: white;
+}

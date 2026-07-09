@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Stores applicant and co-applicant details. Supports Individual, Sole Proprietor, Partnership, Company, Trust, and FPO types.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>LOS Applicant</label>
+    <nameField>
+        <label>Applicant Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>LOS Applicants</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Applicant_Type__c</fullName>
+        <label>Applicant Type</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Individual</fullName><default>true</default><label>Individual</label></value>
+                <value><fullName>Sole Proprietor</fullName><default>false</default><label>Sole Proprietor</label></value>
+                <value><fullName>Partnership</fullName><default>false</default><label>Partnership</label></value>
+                <value><fullName>Company</fullName><default>false</default><label>Company</label></value>
+                <value><fullName>Trust</fullName><default>false</default><label>Trust</label></value>
+                <value><fullName>FPO</fullName><default>false</default><label>FPO</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Role__c</fullName>
+        <label>Role</label>
+        <required>true</required>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Primary Applicant</fullName><default>true</default><label>Primary Applicant</label></value>
+                <value><fullName>Co-Applicant</fullName><default>false</default><label>Co-Applicant</label></value>
+                <value><fullName>Guarantor</fullName><default>false</default><label>Guarantor</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>PAN__c</fullName>
+        <description>Permanent Account Number - 10 character alphanumeric</description>
+        <label>PAN</label>
+        <length>10</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Aadhaar__c</fullName>
+        <description>12-digit Aadhaar number (masked for security)</description>
+        <label>Aadhaar</label>
+        <length>12</length>
+        <maskChar>asterisk</maskChar>
+        <maskType>creditCard</maskType>
+        <type>EncryptedText</type>
+    </fields>
+    <fields>
+        <fullName>GSTIN__c</fullName>
+        <description>GST Identification Number for business entities</description>
+        <label>GSTIN</label>
+        <length>15</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CIN__c</fullName>
+        <description>Company Identification Number for registered companies</description>
+        <label>CIN</label>
+        <length>21</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Date_of_Birth__c</fullName>
+        <label>Date of Birth</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Mobile__c</fullName>
+        <label>Mobile</label>
+        <type>Phone</type>
+    </fields>
+    <fields>
+        <fullName>Email__c</fullName>
+        <label>Email</label>
+        <type>Email</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Annual_Income__c</fullName>
+        <description>Annual income of the applicant in INR</description>
+        <label>Annual Income</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Monthly_Income__c</fullName>
+        <description>Monthly net income in INR</description>
+        <label>Monthly Income</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Employment_Type__c</fullName>
+        <label>Employment Type</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Salaried</fullName><default>false</default><label>Salaried</label></value>
+                <value><fullName>Self-Employed Professional</fullName><default>false</default><label>Self-Employed Professional</label></value>
+                <value><fullName>Self-Employed Business</fullName><default>false</default><label>Self-Employed Business</label></value>
+                <value><fullName>Agriculturist</fullName><default>false</default><label>Agriculturist</label></value>
+                <value><fullName>Pensioner</fullName><default>false</default><label>Pensioner</label></value>
+                <value><fullName>Other</fullName><default>false</default><label>Other</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Employer_Name__c</fullName>
+        <label>Employer Name</label>
+        <length>255</length>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>KYC_Verified__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>KYC Verified</label>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>KYC_Verified_Date__c</fullName>
+        <label>KYC Verified Date</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Credit_Score__c</fullName>
+        <description>Bureau credit score fetched from CIBIL/Experian</description>
+        <label>Credit Score</label>
+        <precision>4</precision>
+        <scale>0</scale>
+        <type>Number</type>
+    </fields>
+    <fields>
+        <fullName>Bureau_Name__c</fullName>
+        <label>Bureau Name</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>CIBIL</fullName><default>true</default><label>CIBIL</label></value>
+                <value><fullName>Experian</fullName><default>false</default><label>Experian</label></value>
+                <value><fullName>Equifax</fullName><default>false</default><label>Equifax</label></value>
+                <value><fullName>CRIF</fullName><default>false</default><label>CRIF</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Existing_EMI__c</fullName>
+        <description>Total existing EMI obligations per month</description>
+        <label>Existing EMI</label>
+        <precision>18</precision>
+        <scale>2</scale>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Account__c</fullName>
+        <label>Account</label>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>LOS Applicants</relationshipLabel>
+        <relationshipName>LOS_Applicants</relationshipName>
+        <type>Lookup</type>
+    </fields>
+</CustomObject>

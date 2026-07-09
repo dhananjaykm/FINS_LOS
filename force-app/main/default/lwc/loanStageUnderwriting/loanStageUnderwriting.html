@@ -1,0 +1,88 @@
+<template>
+    <div class="los-stage-panel">
+        <h3 class="los-panel-section-title">Underwriting Decision</h3>
+
+        <!-- Risk grade selector -->
+        <div class="slds-m-bottom_medium">
+            <label class="slds-form-element__label">Risk Grade</label>
+            <div class="los-risk-grades">
+                <template for:each={riskGrades} for:item="g">
+                    <button key={g.value} class={g.css} data-grade={g.value} onclick={handleGradeSelect}>{g.label}</button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Decision radio group -->
+        <div class="slds-m-bottom_medium">
+            <label class="slds-form-element__label slds-m-bottom_x-small">Credit Decision</label>
+            <div class="los-decision-group">
+                <template for:each={decisionOptions} for:item="d">
+                    <label key={d.value} class={d.css}>
+                        <input type="radio" name="decision" value={d.value}
+                            checked={d.checked} onchange={handleDecisionChange} />
+                        <span>{d.label}</span>
+                    </label>
+                </template>
+            </div>
+        </div>
+
+        <!-- Recommended terms -->
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-input type="number" label="Recommended Amount (₹)" name="recommendedAmount"
+                    value={form.recommendedAmount} onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-input type="number" label="Rate of Interest (%)" name="recommendedRate"
+                    value={form.recommendedRate} step="0.01" onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-input type="number" label="Tenure (Months)" name="recommendedTenure"
+                    value={form.recommendedTenure} onchange={handleChange} class="slds-m-bottom_small"></lightning-input>
+            </div>
+
+            <!-- Computed EMI -->
+            <template if:true={showEMI}>
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="los-uw-emi-banner">
+                        <span class="los-uw-emi-label">Computed EMI</span>
+                        <span class="los-uw-emi-value">{computedEMI} / month</span>
+                    </div>
+                </div>
+            </template>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea label="Conditions / Covenants" name="conditions"
+                    value={form.conditions} onchange={handleChange}
+                    placeholder="e.g., 6 months bank statements, post-dated cheques..."
+                    class="slds-m-bottom_small"></lightning-textarea>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea label="Exceptions (if any)" name="exceptions"
+                    value={form.exceptions} onchange={handleChange}
+                    placeholder="Any policy deviations approved..."
+                    class="slds-m-bottom_small"></lightning-textarea>
+            </div>
+
+            <!-- Rejection reason (only if rejected) -->
+            <template if:true={isRejected}>
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-textarea label="Rejection Reason" name="rejectionReason"
+                        value={form.rejectionReason} required onchange={handleChange}
+                        placeholder="Specific reason for credit decline..."
+                        class="slds-m-bottom_small"></lightning-textarea>
+                </div>
+            </template>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea label="Underwriter Notes" name="notes"
+                    value={form.notes} onchange={handleChange}
+                    placeholder="Internal remarks for the credit file..."
+                    class="slds-m-bottom_medium"></lightning-textarea>
+            </div>
+        </div>
+
+        <lightning-button label={saveLabel} variant={saveVariant}
+            onclick={handleSave} disabled={isProcessing}></lightning-button>
+    </div>
+</template>
